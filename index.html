@@ -62,6 +62,8 @@
     .nav-button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 9px 11px; border: 0; border-radius: var(--control-radius); background: transparent; color: var(--muted); text-align: left; }
     .nav-button:hover, .nav-button.active { background: var(--active-item-bg); color: var(--accent-visible); }
     .nav-button.active { font-weight: 700; }
+    .admin-nav-label { display: grid; gap: 2px; min-width: 0; }
+    .admin-nav-label small { color: var(--muted); font-size: 9px; font-weight: 500; line-height: 1.25; }
     .nav-icon { display: inline-grid; flex: 0 0 30px; width: 30px; height: 30px; place-items: center; border: 1px solid var(--accent-visible); border-radius: 50%; background: var(--accent-visible); color: white; font-size: 15px; font-weight: 700; }
     .nav-icon svg { display: block; width: 18px; height: 18px; fill: currentColor; }
     .sidebar .sidebar-icon { border: 0; border-radius: 0; background: transparent; color: inherit; font-size: initial; font-weight: normal; }
@@ -69,6 +71,8 @@
     .side-support { margin-top: auto; padding: 13px; border: 1px solid var(--line); border-radius: var(--panel-radius); background: var(--canvas); }
     .side-support p { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .side-support strong { display: block; margin-bottom: 5px; color: var(--ink); font-size: 13px; }
+    .side-support .whatsapp-support { border-color: #25D366; background: #25D366; color: #FFFFFF; }
+    .side-support .whatsapp-support:hover { border-color: #1EBE5D; background: #1EBE5D; color: #FFFFFF; }
     .main { max-width: 1500px; margin-left: 248px; padding: 28px clamp(22px, 4vw, 58px) 50px; transition: margin-left .22s ease; }
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
     .topbar-title { display: flex; align-items: center; gap: 14px; }
@@ -86,41 +90,47 @@
     :root[data-theme="dark"] input::placeholder, :root[data-theme="dark"] textarea::placeholder { color: #fff; opacity: 1; }
     .view { display: none; }
     .view.active { display: block; }
-    .welcome-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin: 0 0 16px; }
-    .welcome-row h2 { margin: 0 0 7px; font-size: clamp(23px, 3vw, 33px); letter-spacing: -.05em; }
-    .welcome-row p { margin: 0; color: var(--muted); font-size: 14px; }
+    .hero-panel {
+      position: relative; isolation: isolate; min-height: 340px; margin: 0 0 20px; padding: 24px; overflow: hidden;
+      border-radius: var(--panel-radius);
+      background: linear-gradient(90deg, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .84) 43%, rgba(255, 255, 255, .28) 100%), url("simtek-hero.png") center 52% / cover;
+      color: #211a2b;
+    }
+    :root[data-theme="dark"] .hero-panel { background-image: linear-gradient(90deg, rgba(30, 17, 44, .92) 0%, rgba(35, 20, 50, .84) 43%, rgba(35, 20, 50, .28) 100%), url("simtek-hero.png"); }
+    .hero-copy { max-width: 790px; padding-top: 34px; }
+    .hero-panel h2 { max-width: 720px; margin: 14px 0 9px; color: #211a2b; font-size: clamp(28px, 3.5vw, 42px); line-height: 1.08; letter-spacing: -.05em; }
+    .hero-panel p { max-width: 590px; margin: 0; color: #37303d; font-size: 14px; line-height: 1.55; }
+    :root[data-theme="dark"] .hero-panel h2, :root[data-theme="dark"] .hero-panel p { color: #FFFFFF; }
+    .hero-panel .hero-highlight-orange { color: #e85f0b; }
+    .hero-panel .date-chip { position: absolute; top: 22px; right: 22px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 19px; }
+    .hero-panel .hero-support { border-color: #25D366; background: #25D366; color: #FFFFFF; }
+    .hero-panel .hero-support:hover { border-color: #1EBE5D; background: #1EBE5D; color: #FFFFFF; }
+    .whatsapp-button-icon { display: block; width: 18px; height: 18px; fill: currentColor; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .hero-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid #5A2A83; border-radius: 999px; background: #5A2A83; color: #FFFFFF; font-size: 10px; font-weight: 600; }
+    .hero-chip-icon { display: block; width: 13px; height: 13px; color: var(--purple); fill: currentColor; }
+    .hero-panel .hero-chip-icon { color: #FFFFFF; }
+    :root[data-theme="dark"] .hero-panel .hero-chip { border-color: #F97316; background: #2B2333; color: #FFFFFF; font-weight: 700; }
+    :root[data-theme="dark"] .hero-panel .hero-chip-icon { color: #F97316; }
     .date-chip { padding: 8px 11px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface); color: var(--muted); font-size: 12px; white-space: nowrap; }
     .grid { display: grid; gap: 13px; }
-    .home-grid { grid-template-columns: minmax(0, 1.45fr) minmax(260px, .85fr); }
     .card { border: 1px solid var(--line); border-radius: var(--panel-radius); background: var(--surface); box-shadow: none; }
-    .balance-card { position: relative; overflow: hidden; min-height: 190px; padding: 20px; border-radius: var(--panel-radius); background: linear-gradient(125deg, #5A2A83, #7345a0); color: white; }
-    .balance-card:after { position: absolute; right: -40px; bottom: -100px; width: 240px; height: 240px; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; content: ""; box-shadow: 0 0 0 28px rgba(255,255,255,.04), 0 0 0 58px rgba(255,255,255,.035); }
-    .balance-head, .balance-value-row { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; }
-    .balance-head span { color: rgba(255,255,255,.78); font-size: 13px; }
-    .balance-card .icon-button { width: 34px; height: 34px; border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.12); color: white; }
-    .balance-toggle-icon { display: block; width: 18px; height: 18px; fill: currentColor; }
-    .balance-value-row { justify-content: flex-start; gap: 12px; margin: 20px 0 7px; }
-    .balance-value { font-size: clamp(32px, 4vw, 40px); font-weight: 760; letter-spacing: -.045em; }
-    .estimate-tag { align-self: center; padding: 5px 8px; border: 1px solid rgba(255,255,255,.28); border-radius: 20px; color: rgba(255,255,255,.9); font-size: 10px; }
-    .balance-note { position: relative; z-index: 1; margin: 0; color: rgba(255,255,255,.78); font-size: 12px; }
-    .balance-actions { position: relative; z-index: 1; display: flex; gap: 10px; margin-top: 20px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 39px; padding: 0 13px; border: 1px solid transparent; border-radius: var(--control-radius); font-size: 12px; font-weight: 700; text-decoration: none; }
     .btn-primary { background: var(--orange); color: white; }
     .btn-primary:hover { background: #e85f0b; }
-    .btn-light { border-color: rgba(255,255,255,.3); background: transparent; color: white; }
     .btn-outline { border-color: var(--line); background: var(--surface); color: var(--ink); }
     .btn-soft { background: var(--soft-purple); color: var(--purple); }
-    .account-card { padding: 16px; }
     .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .card-title-row h3, .card h3 { margin: 0; font-size: 15px; }
-    .account-card p { margin: 9px 0 17px; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .account-reference { padding: 11px; border: 1px dashed var(--line); border-radius: var(--control-radius); background: var(--canvas); }
-    .account-reference span { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
-    .account-reference strong { font-size: 13px; }
     .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 23px 0 11px; }
     .section-heading h2 { margin: 0; font-size: 17px; letter-spacing: -.025em; }
     .text-button { padding: 5px 0; border: 0; background: transparent; color: var(--purple); font-size: 12px; font-weight: 700; }
-    .calculator { display: grid; grid-template-columns: 1.2fr .65fr .7fr auto; align-items: end; gap: 11px; padding: 13px; }
+    .calculator { display: grid; grid-template-columns: minmax(190px, 1.2fr) minmax(90px, .65fr) minmax(100px, .7fr) auto; align-items: end; gap: 11px; padding: 13px; }
+    .calculator.area-based { grid-template-columns: minmax(190px, 1.6fr) repeat(4, minmax(80px, .65fr)) auto; }
+    .calculator > .btn { grid-column: 4; justify-self: end; }
+    .calculator.area-based > .btn { grid-column: 6; }
+    .calculator .field[hidden] { display: none; }
     .field { display: grid; gap: 7px; min-width: 0; }
     .field label { color: var(--muted); font-size: 11px; font-weight: 650; }
     .field input, .field select, .field textarea, .search-input {
@@ -128,16 +138,27 @@
       outline: none; background: var(--surface); color: var(--ink); font-size: 12px;
     }
     .field input:focus, .field select:focus, .field textarea:focus, .search-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(90,42,131,.1); }
+    .field input.price-readonly[readonly] { appearance: textfield; -moz-appearance: textfield; border-color: #D6D0E6; background: #F5F3FA; color: #4B5563; cursor: default; }
+    .field input.price-readonly[readonly]:focus { border-color: #D6D0E6; box-shadow: none; }
+    .field input.price-readonly[readonly]::-webkit-inner-spin-button,
+    .field input.price-readonly[readonly]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    :root[data-theme="dark"] .field input.price-readonly[readonly] { border-color: #50405c; background: #30243c; color: #E9D5FF; }
+    :root[data-theme="dark"] .field input.price-readonly[readonly]:focus { border-color: #50405c; }
     .field textarea { min-height: 80px; resize: vertical; }
     .field-help { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
     .total-box { min-height: 40px; padding: 9px 11px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--soft-orange); color: #b44908; font-size: 12px; font-weight: 800; white-space: nowrap; }
-    .service-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .shortcut { display: flex; align-items: center; gap: 10px; padding: 11px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface); color: var(--ink); text-align: left; }
-    .shortcut:hover { border-color: rgba(90,42,131,.4); transform: translateY(-1px); }
-    .shortcut-icon { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; color: var(--accent-visible); }
+    .service-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .shortcut { display: flex; align-items: center; gap: 12px; padding: 20px; border: 1px solid #D6D0E6; border-radius: var(--control-radius); background: #FFFFFF; color: var(--ink); box-shadow: 0 3px 12px rgba(90,42,131,.08); text-align: left; transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+    .shortcut:hover, .shortcut:focus-visible { border-color: #F97316; box-shadow: 0 0 0 1px rgba(249,115,22,.14), 0 8px 18px rgba(90,42,131,.14); transform: translateY(-2px); }
+    .shortcut-icon { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border: 1px solid #D6D0E6; border-radius: 10px; background: #F5F3FA; color: var(--purple); }
     .shortcut-icon svg { display: block; width: 20px; height: 20px; fill: currentColor; }
     .shortcut strong { display: block; font-size: 11px; line-height: 1.35; }
     .shortcut small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    :root[data-theme="dark"] .service-shortcuts .shortcut { border-color: #50405c; background: #2b2333; color: #FFFFFF; box-shadow: 0 4px 14px rgba(0,0,0,.22); }
+    :root[data-theme="dark"] .service-shortcuts .shortcut:hover, :root[data-theme="dark"] .service-shortcuts .shortcut:focus-visible { border-color: #ff9b55; background: #352940; box-shadow: 0 0 0 1px rgba(255,114,23,.18), 0 8px 20px rgba(0,0,0,.32); transform: translateY(-2px); }
+    :root[data-theme="dark"] .service-shortcuts .shortcut-icon { border-color: #F97316; background: #3a2f45; color: #ff9b55; }
+    :root[data-theme="dark"] .service-shortcuts .shortcut-icon svg { color: #ff9b55; }
+    :root[data-theme="dark"] .service-shortcuts .shortcut small { color: #FFFFFF; font-weight: 650; }
     .lower-grid { grid-template-columns: 1fr 1fr; margin-top: 20px; }
     .list-card { padding: 14px; }
     .list-card .section-heading { margin: 0 0 13px; }
@@ -146,20 +167,70 @@
     .order-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
     .order-row strong { display: block; font-size: 12px; }
     .order-row small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .order-row.job-row { align-items: center; }
+    .order-row.job-row.is-dirty { padding: 11px; border: 1px solid #F97316; border-radius: var(--control-radius); background: #fff8f1; }
+    :root[data-theme="dark"] .order-row.job-row.is-dirty { background: #3a281e; }
+    .job-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .job-status-select { min-height: 32px; padding: 5px 8px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface); color: var(--ink); font-size: 10px; }
+    .job-controls .job-save, .job-controls .job-delete { min-height: 32px; padding: 0 8px; font-size: 10px; white-space: nowrap; }
+    .job-quick-status { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--control-radius); font-size: 10px; font-weight: 750; white-space: nowrap; }
+    .job-quick-pending { border-color: #F59E0B; background: #FFF4D6; color: #78350F; }
+    .job-quick-pending:hover, .job-quick-pending.is-active { border-color: #B45309; background: #F59E0B; color: #211a2b; }
+    .job-quick-completed { border-color: #86C79E; background: #EAF6EF; color: #21744F; }
+    .job-quick-completed:hover, .job-quick-completed.is-active { border-color: #1F6B49; background: #25845C; color: #FFFFFF; }
+    .job-row-info { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: space-between; gap: 12px; }
+    .job-row-info > div { min-width: 0; }
+    :root[data-theme="dark"] .job-status-select { color: #FFFFFF; }
+    :root[data-theme="dark"] .job-quick-pending { border-color: #D49320; background: #3D2C12; color: #FFDEA0; }
+    :root[data-theme="dark"] .job-quick-pending:hover, :root[data-theme="dark"] .job-quick-pending.is-active { border-color: #F59E0B; background: #F59E0B; color: #211a2b; }
+    :root[data-theme="dark"] .job-quick-completed { border-color: #3C805B; background: #203B2E; color: #BFF1D1; }
+    :root[data-theme="dark"] .job-quick-completed:hover, :root[data-theme="dark"] .job-quick-completed.is-active { border-color: #25845C; background: #25845C; color: #FFFFFF; }
+    .job-delete { min-height: 32px; padding: 0 9px; border-color: #e2caca; background: transparent; color: #a53d3d; font-size: 10px; }
+    .job-delete:hover { border-color: #a53d3d; background: #faecec; }
+    :root[data-theme="dark"] .job-delete { border-color: #774545; color: #ffc0c0; }
+    :root[data-theme="dark"] .job-delete:hover { border-color: #ffc0c0; background: #492d35; }
+    .job-clear { color: var(--muted); font-size: 11px; font-weight: 600; }
+    .job-clear:hover { color: #a53d3d; }
+    .admin-nav-button { margin-top: 12px; opacity: .8; }
+    .admin-access-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 11px; font-weight: 650; }
     .status { display: inline-flex; align-items: center; padding: 5px 8px; border-radius: 20px; background: var(--soft-purple); color: var(--purple); font-size: 10px; font-weight: 700; white-space: nowrap; }
     .status-completed, .status-ready { background: #eaf6ef; color: #21744f; }
     .status-failed { background: #faecec; color: #a53d3d; }
-    .status-pending { background: var(--soft-orange); color: #a74b12; }
+    .status-pending { background: #FFF4D6; color: #78350F; }
+    :root[data-theme="dark"] .status-pending { background: #4B3314; color: #FFD48A; }
+    :root[data-theme="dark"] .status-completed { background: #203B2E; color: #BFF1D1; }
     .page-panel { padding: 16px; }
     .page-intro { margin: 6px 0 20px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-    .service-groups { display: grid; gap: 13px; }
-    .service-group { padding: 13px; }
+    .service-groups { display: grid; gap: 18px; }
+    .service-group { padding: 16px; border-color: #D6D0E6; background: #F5F3FA; box-shadow: 0 3px 12px rgba(90,42,131,.08); }
     .service-group h3 { margin-bottom: 10px; }
-    .service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-    .service-item { display: flex; align-items: flex-start; gap: 9px; padding: 10px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface); color: var(--ink); text-align: left; }
+    .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .service-item { display: flex; align-items: flex-start; gap: 12px; padding: 20px; border: 1px solid #D6D0E6; border-radius: var(--control-radius); background: #FFFFFF; color: var(--ink); box-shadow: 0 2px 8px rgba(90,42,131,.08); text-align: left; transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease; }
+    .service-item:hover, .service-item:focus-visible { border-color: #F97316; box-shadow: 0 0 0 1px rgba(249,115,22,.14), 0 8px 18px rgba(90,42,131,.14); transform: translateY(-2px); }
     .service-item .shortcut-icon { flex: 0 0 32px; width: 32px; height: 32px; }
     .service-item strong { display: block; font-size: 12px; }
     .service-item small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+    :root[data-theme="dark"] .service-group { border-color: #50405c; background: #211b29; box-shadow: none; }
+    :root[data-theme="dark"] .service-item { border-color: #50405c; background: #2b2333; color: #FFFFFF; box-shadow: 0 4px 14px rgba(0,0,0,.22); }
+    :root[data-theme="dark"] .service-item:hover, :root[data-theme="dark"] .service-item:focus-visible { border-color: #ff9b55; background: #352940; box-shadow: 0 0 0 1px rgba(255,114,23,.18), 0 8px 20px rgba(0,0,0,.32); transform: translateY(-2px); }
+    :root[data-theme="dark"] .service-item .shortcut-icon { border-color: #F97316; background: #3a2f45; color: #ff9b55; }
+    :root[data-theme="dark"] .service-item .shortcut-icon svg { color: #ff9b55; }
+    :root:not([data-theme="dark"]) .service-shortcuts .shortcut, :root:not([data-theme="dark"]) .service-groups .service-item { border-color: #D6D0E6; background: #4B1D7A; color: #FFFFFF; box-shadow: 0 3px 12px rgba(90,42,131,.14); }
+    :root:not([data-theme="dark"]) .service-shortcuts .shortcut:hover, :root:not([data-theme="dark"]) .service-shortcuts .shortcut:focus-visible,
+    :root:not([data-theme="dark"]) .service-groups .service-item:hover, :root:not([data-theme="dark"]) .service-groups .service-item:focus-visible { border-color: #F97316; background: #3B1463; box-shadow: 0 0 0 1px rgba(249,115,22,.2), 0 8px 18px rgba(90,42,131,.22); }
+    :root:not([data-theme="dark"]) .service-shortcuts .shortcut strong, :root:not([data-theme="dark"]) .service-groups .service-item strong { color: #FFFFFF; }
+    :root:not([data-theme="dark"]) .service-shortcuts .shortcut small, :root:not([data-theme="dark"]) .service-shortcuts .shortcut small svg,
+    :root:not([data-theme="dark"]) .service-groups .service-item small { color: #E9D5FF; }
+    :root:not([data-theme="dark"]) .service-shortcuts .shortcut .shortcut-icon, :root:not([data-theme="dark"]) .service-groups .service-item .shortcut-icon { border-color: #FFFFFF; background: #F97316; color: #FFFFFF; }
+    :root:not([data-theme="dark"]) .service-shortcuts .shortcut .shortcut-icon svg, :root:not([data-theme="dark"]) .service-groups .service-item .shortcut-icon svg { color: #FFFFFF; fill: currentColor; }
+    :root[data-theme="dark"] .service-shortcuts .shortcut, :root[data-theme="dark"] .service-groups .service-item { border-color: #D6D0E6; background: #FFFFFF; color: #1E1035; box-shadow: 0 3px 12px rgba(90,42,131,.12); }
+    :root[data-theme="dark"] .service-shortcuts .shortcut:hover, :root[data-theme="dark"] .service-shortcuts .shortcut:focus-visible,
+    :root[data-theme="dark"] .service-groups .service-item:hover, :root[data-theme="dark"] .service-groups .service-item:focus-visible { border-color: #F97316; background: #FFFFFF; color: #1E1035; box-shadow: 0 0 0 1px rgba(249,115,22,.2), 0 8px 18px rgba(0,0,0,.24); }
+    :root[data-theme="dark"] .service-shortcuts .shortcut strong, :root[data-theme="dark"] .service-groups .service-item strong { color: #1E1035; }
+    :root[data-theme="dark"] .service-shortcuts .shortcut small, :root[data-theme="dark"] .service-shortcuts .shortcut small svg,
+    :root[data-theme="dark"] .service-groups .service-item small { color: #4B5563; }
+    :root[data-theme="dark"] .service-shortcuts .shortcut .shortcut-icon, :root[data-theme="dark"] .service-groups .service-item .shortcut-icon { border-color: #4B1D7A; background: #4B1D7A; color: #FFFFFF; }
+    :root[data-theme="dark"] .service-shortcuts .shortcut .shortcut-icon svg, :root[data-theme="dark"] .service-groups .service-item .shortcut-icon svg { color: #FFFFFF; fill: currentColor; }
     .notice { margin-top: 13px; padding: 11px 12px; border: 1px solid #f4d8c6; border-radius: var(--control-radius); background: var(--soft-orange); color: #8d461a; font-size: 11px; line-height: 1.55; }
     .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 17px; }
     .toolbar .search-input { flex: 1 1 220px; max-width: 380px; }
@@ -167,6 +238,8 @@
     .activity-table { width: 100%; border-collapse: collapse; }
     .activity-table th, .activity-table td { padding: 13px 10px; border-bottom: 1px solid var(--line); text-align: left; font-size: 11px; }
     .activity-table th { color: var(--muted); font-size: 10px; font-weight: 650; }
+    .activity-table tr.is-dirty td { border-top: 1px solid #F97316; border-bottom: 1px solid #F97316; background: #fff8f1; }
+    :root[data-theme="dark"] .activity-table tr.is-dirty td { background: #3a281e; }
     .table-wrap { overflow-x: auto; }
     .tracking-card { max-width: 760px; padding: 23px; }
     .tracking-result { margin-top: 15px; }
@@ -178,12 +251,84 @@
     .menu-link { display: flex; align-items: center; justify-content: space-between; padding: 13px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface); color: var(--ink); text-align: left; }
     .menu-link strong { display: block; font-size: 12px; }
     .menu-link small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
-    .admin-lock { max-width: 650px; padding: 22px; }
-    .admin-lock .lock-icon { display: grid; width: 40px; height: 40px; margin-bottom: 12px; place-items: center; border: 1px solid var(--purple); border-radius: var(--control-radius); background: transparent; color: var(--purple); font-size: 18px; }
-    .admin-lock .lock-icon svg { display: block; width: 20px; height: 20px; fill: currentColor; }
-    .admin-lock p { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .global-footer { display: grid; grid-template-columns: minmax(190px, .75fr) minmax(0, 1fr); gap: 10px 24px; margin-top: 26px; padding: 20px 22px; border: 1px solid #3B1463; border-radius: var(--panel-radius); background: #4B1D7A; color: #FFFFFF; }
+    .footer-brand strong { display: block; font-size: 15px; letter-spacing: .02em; }
+    .footer-brand span, .global-footer p, .footer-hours { color: #E9D5FF; font-size: 11px; line-height: 1.55; }
+    .global-footer p { margin: 0; }
+    .footer-details { display: grid; gap: 6px; }
+    .footer-contact { color: #FFFFFF; font-size: 11px; font-weight: 700; }
+    .footer-contact:hover { color: #FFD6B8; }
+    .footer-disclaimer { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.25); }
+    :root[data-theme="dark"] .global-footer { border-color: #F97316; background: #211b29; box-shadow: inset 4px 0 #F97316; }
+    .admin-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .admin-stat-card { display: flex; min-width: 0; min-height: 104px; flex-direction: column; justify-content: space-between; padding: 16px; border-color: #D6D0E6; background: #F5F3FA; box-shadow: 0 3px 12px rgba(90,42,131,.08); }
+    .admin-stat-label { color: #4B5563; font-size: 11px; font-weight: 700; line-height: 1.35; }
+    .admin-stat-value { color: #4B1D7A; font-size: 30px; font-weight: 800; line-height: 1; }
+    .admin-stat-card:nth-child(2) { border-color: #F97316; background: #FFF4EC; }
+    .admin-stat-card:nth-child(3) { border-color: #D6D0E6; background: #FFFFFF; }
+    :root[data-theme="dark"] .admin-stat-card { border-color: #50405c; background: #211b29; box-shadow: none; }
+    :root[data-theme="dark"] .admin-stat-label { color: #E9D5FF; }
+    :root[data-theme="dark"] .admin-stat-value { color: #FFFFFF; }
+    :root[data-theme="dark"] .admin-stat-card:nth-child(2) { border-color: #F97316; background: #30243c; }
+    :root[data-theme="dark"] .admin-stat-card:nth-child(2) .admin-stat-value { color: #FF9B55; }
+    :root[data-theme="dark"] .admin-stat-card:nth-child(3) { border-color: #50405c; background: #211b29; }
+    .admin-panel { margin-top: 14px; padding: 16px; }
+    .admin-panel-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .admin-panel-header h3 { margin: 0; font-size: 16px; }
+    .admin-header-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+    .btn-save-all { background: #F97316; color: #FFFFFF; white-space: nowrap; }
+    .btn-save-all:hover { background: #e85f0b; }
+    .btn-save { background: #4B1D7A; color: #FFFFFF; }
+    .btn-save:hover { background: #3B1463; }
+    .btn-icon { display: block; width: 15px; height: 15px; fill: currentColor; }
+    .admin-note { margin: 0 0 13px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .admin-add-form { display: grid; grid-template-columns: minmax(160px, 1.4fr) minmax(180px, 1.3fr) repeat(3, minmax(130px, 1fr)) auto; align-items: end; gap: 9px; margin-bottom: 15px; }
+    .admin-add-form .btn { white-space: nowrap; }
+    .admin-table-wrap { width: 100%; max-height: 1150px; overflow-x: auto; overflow-y: auto; overscroll-behavior: contain; }
+    .admin-table { width: 100%; min-width: 850px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+    .admin-table th, .admin-table td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    .admin-table th { color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .admin-table thead th { position: sticky; top: 0; z-index: 2; background: var(--surface); }
+    .admin-table th:nth-child(1) { width: 19%; }
+    .admin-table th:nth-child(2) { width: 20%; }
+    .admin-table th:nth-child(3) { width: 18%; }
+    .admin-table th:nth-child(4) { width: 12%; }
+    .admin-table th:nth-child(5) { width: 11%; }
+    .admin-table th:nth-child(6) { width: 20%; }
+    .admin-table input, .admin-table select { width: 100%; min-width: 0; min-height: 36px; padding: 7px 6px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--surface); color: var(--ink); font-size: 10px; }
+    .admin-table th:last-child, .admin-table td:last-child { position: sticky; right: 0; z-index: 1; background: var(--surface); box-shadow: -8px 0 12px rgba(35, 20, 45, .08); }
+    .admin-table th:last-child { z-index: 2; }
+    .admin-table thead th:last-child { z-index: 3; }
+    .admin-table tr.is-dirty td { border-top: 1px solid #F97316; border-bottom: 1px solid #F97316; background: #fff8f1; }
+    .admin-table tr.is-dirty td:first-child { border-left: 2px solid #F97316; }
+    .admin-table tr.is-dirty td:last-child { border-right: 2px solid #F97316; background: #fff8f1; }
+    :root[data-theme="dark"] .admin-table tr.is-dirty td,
+    :root[data-theme="dark"] .admin-table tr.is-dirty td:last-child { background: #3a281e; }
+    .admin-service-actions { display: flex; align-items: center; gap: 5px; }
+    .admin-service-actions .btn { min-height: 32px; padding: 0 8px; font-size: 10px; white-space: nowrap; }
+    .admin-delete-service { border-color: #e2caca; background: transparent; color: #a53d3d; }
+    .admin-order-list { display: grid; gap: 10px; }
+    .order-editor { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 9px; width: 100%; margin-top: 11px; }
+    .order-editor .field { gap: 5px; }
+    .order-editor .field label { font-size: 10px; }
+    .order-editor .field input { min-height: 35px; padding: 7px 8px; font-size: 11px; }
+    .admin-lock { flex: 0 0 auto; }
     .order-dialog { width: min(620px, calc(100vw - 28px)); max-height: 92vh; padding: 0; overflow: auto; border: 1px solid var(--line); border-radius: var(--panel-radius); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
     .order-dialog::backdrop { background: rgba(19, 12, 27, .58); backdrop-filter: blur(3px); }
+    .app-dialog { width: min(460px, calc(100vw - 28px)); max-height: 92vh; padding: 0; overflow: auto; border: 1px solid var(--line); border-top: 4px solid #F97316; border-radius: var(--panel-radius); background: var(--surface); color: var(--ink); box-shadow: 0 24px 70px rgba(20, 10, 34, .28); }
+    .app-dialog::backdrop { background: rgba(19, 12, 27, .62); backdrop-filter: blur(4px); }
+    .dialog-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .dialog-heading h2 { margin: 0; font-size: 19px; letter-spacing: -.03em; }
+    .dialog-heading p { margin: 5px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .dialog-icon { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: #4B1D7A; color: #FFFFFF; }
+    .dialog-icon svg { width: 22px; height: 22px; fill: currentColor; }
+    .dialog-field { margin-top: 5px; }
+    .dialog-error { margin: 10px 0 0; color: #b23535; font-size: 11px; font-weight: 650; }
+    :root[data-theme="dark"] .dialog-error { color: #ffb4b4; }
+    .dialog-error[hidden] { display: none; }
+    .confirmation-copy { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .btn-danger { background: #F97316; color: #FFFFFF; }
+    .btn-danger:hover { background: #e85f0b; }
     .dialog-inner { padding: 22px; }
     .dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
     .dialog-head h2 { margin: 0; font-size: 20px; letter-spacing: -.03em; }
@@ -199,15 +344,17 @@
     .confirmation { padding: 26px 8px; text-align: center; }
     .confirmation-mark { display: grid; width: 58px; height: 58px; margin: 0 auto 14px; place-items: center; border-radius: 50%; background: #eaf6ef; color: var(--success); font-size: 27px; }
     .confirmation-mark svg { display: block; width: 26px; height: 26px; fill: currentColor; }
-    .reference-icon { display: block; width: 18px; height: 18px; fill: currentColor; }
     .action-icon, .menu-link-icon { display: inline-block; flex: 0 0 auto; width: 14px; height: 14px; fill: currentColor; vertical-align: middle; }
     .close-icon { display: block; width: 16px; height: 16px; fill: currentColor; }
     .confirmation h2 { margin: 0; font-size: 22px; }
     .confirmation p { color: var(--muted); font-size: 12px; line-height: 1.6; }
     .tracking-code { display: inline-block; margin: 7px 0; padding: 9px 13px; border: 1px solid var(--purple); border-radius: var(--control-radius); background: var(--soft-purple); color: var(--purple); font-size: 19px; font-weight: 800; letter-spacing: .08em; }
     .confirmation-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
-    .toast { position: fixed; right: 20px; bottom: 22px; z-index: 8; max-width: calc(100vw - 40px); padding: 11px 14px; border-radius: var(--control-radius); background: #241a2d; color: white; font-size: 12px; box-shadow: var(--shadow); opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s ease; }
+    .toast { position: fixed; right: 20px; bottom: 22px; z-index: 8; display: flex; align-items: center; gap: 10px; max-width: min(420px, calc(100vw - 40px)); padding: 11px 14px; border: 1px solid #F97316; border-radius: var(--control-radius); background: #4B1D7A; color: #FFFFFF; font-size: 12px; font-weight: 650; line-height: 1.45; box-shadow: 0 12px 30px rgba(36, 16, 54, .24); opacity: 0; transform: translateY(10px); pointer-events: none; transition: .2s ease; }
     .toast.show { opacity: 1; transform: translateY(0); }
+    .toast-icon { display: grid; flex: 0 0 26px; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: #F97316; color: #FFFFFF; }
+    .toast-solid-icon { display: block; width: 15px; height: 15px; fill: currentColor; }
+    .toast.toast-error .toast-icon { background: #FFFFFF; color: #4B1D7A; }
     .mobile-nav { display: none; }
     @media (min-width: 721px) {
       .app-shell.sidebar-collapsed .sidebar { width: 78px; padding-right: 11px; padding-left: 11px; }
@@ -220,10 +367,10 @@
     @media (max-width: 1080px) {
       .sidebar { width: 205px; }
       .main { margin-left: 205px; padding-right: 25px; padding-left: 25px; }
-      .home-grid { grid-template-columns: 1fr; }
-      .service-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .service-shortcuts, .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .calculator { grid-template-columns: 1fr 1fr; }
-      .service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .calculator.area-based { grid-template-columns: 1fr 1fr; }
+      .calculator > .btn, .calculator.area-based > .btn { grid-column: 2; justify-self: end; }
     }
     @media (max-width: 720px) {
       .sidebar { display: none; }
@@ -236,22 +383,40 @@
       .topbar .eyebrow { display: none; }
       .top-actions { gap: 7px; }
       .icon-button { width: 38px; height: 38px; }
-      .welcome-row { align-items: flex-start; }
-      .welcome-row h2 { font-size: 25px; }
-      .welcome-row p { font-size: 12px; }
+      .hero-panel { min-height: 0; margin-bottom: 18px; padding: 20px 17px; background-position: 58% center; }
+      .hero-copy { padding-top: 29px; }
+      .hero-panel h2 { font-size: clamp(25px, 7vw, 32px); }
+      .hero-panel p { font-size: 12px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .hero-actions .btn { width: 100%; }
+      .hero-chips { gap: 6px; margin-top: 15px; }
+      .hero-chip { padding: 6px 8px; font-size: 9px; }
       .date-chip { display: none; }
-      .balance-card { min-height: 193px; padding: 20px; }
-      .account-card { padding: 18px; }
       .calculator { grid-template-columns: 1fr 1fr; padding: 14px; }
       .calculator .service-field { grid-column: span 2; }
-      .calculator .btn { grid-column: span 2; }
-      .service-shortcuts { gap: 9px; }
-      .shortcut { align-items: flex-start; padding: 11px; }
+      .calculator > .btn, .calculator.area-based > .btn { grid-column: span 2; justify-self: stretch; width: 100%; }
+      .service-shortcuts { gap: 16px; }
+      .shortcut { align-items: flex-start; padding: 20px; }
       .shortcut-icon { flex-basis: 32px; width: 32px; height: 32px; }
       .shortcut strong { font-size: 10px; }
       .lower-grid { grid-template-columns: 1fr; }
-      .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .service-shortcuts, .service-grid { grid-template-columns: minmax(0, 1fr); }
       .menu-grid { grid-template-columns: 1fr; }
+      .global-footer { grid-template-columns: 1fr; gap: 9px; padding: 17px; }
+      .footer-disclaimer { grid-column: auto; }
+      .order-row.job-row { align-items: flex-start; flex-direction: column; }
+      .job-controls { width: 100%; }
+      .job-status-select { flex: 1; }
+      .admin-add-form { grid-template-columns: 1fr 1fr; }
+      .admin-add-form .field:first-child, .admin-add-form .field:nth-child(2) { grid-column: span 2; }
+      .admin-add-form > .btn { grid-column: span 2; }
+      .admin-panel { padding: 13px; }
+      .admin-panel-header { align-items: stretch; flex-direction: column; }
+      .admin-summary-grid { gap: 8px; }
+      .admin-stat-card { min-height: 96px; padding: 12px; }
+      .admin-stat-label { font-size: 9px; }
+      .admin-stat-value { font-size: 24px; }
+      .admin-header-actions { justify-content: flex-start; }
       .page-panel { padding: 17px; }
       .tracking-detail { grid-template-columns: 1fr; }
       .activity-table th, .activity-table td { white-space: nowrap; }
@@ -279,15 +444,12 @@
         <button class="nav-button" data-view="activity"><span class="nav-icon sidebar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h5v18H3zM10 10h5v11h-5zM17 6h5v15h-5z"></path></svg></span>Activity</button>
         <button class="nav-button" data-view="jobs"><span class="nav-icon sidebar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4zm2 2h2V4h-2zM5 8v11h14V8z"></path></svg></span>Jobs</button>
         <button class="nav-button" data-view="menu"><span class="nav-icon sidebar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18v3H3zM3 10.5h18v3H3zM3 16h18v3H3z"></path></svg></span>Menu</button>
-      </nav>
-      <p class="nav-label">Management</p>
-      <nav class="nav-list" aria-label="Administrative navigation">
-        <button class="nav-button" data-view="admin"><span class="nav-icon sidebar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="m19.4 13 .06-1-.06-1 2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.3 7.3 0 0 0-1.63-.94l-.36-2.54a.5.5 0 0 0-.49-.42h-3.84a.5.5 0 0 0-.49.42l-.36 2.54c-.59.23-1.14.55-1.63.94l-2.39-.96a.5.5 0 0 0-.61.22L2.9 8.78a.5.5 0 0 0 .12.64L5.05 11c-.05.32-.08.65-.08 1s.03.68.08 1l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.49.39 1.04.71 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.84a.5.5 0 0 0 .49-.42l.36-2.54c.59-.23 1.14-.55 1.63-.94l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.64zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"></path></svg></span>Admin <small>Protected</small></button>
+        <button class="nav-button admin-nav-button" data-view="admin"><span class="nav-icon sidebar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m3 17.25 11.06-11.06 3.75 3.75L6.75 21H3zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75z"></path></svg></span><span class="admin-nav-label">Admin Page<small>Restricted — Admin access only</small></span></button>
       </nav>
       <div class="side-support">
         <strong>Need a hand?</strong>
         <p>Talk to our support team on WhatsApp.</p>
-        <a class="btn btn-primary" href="https://wa.me/2349038868629" target="_blank" rel="noopener noreferrer">Chat with support <svg class="action-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14zM19 19V12h2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7v2H5v14z"></path></svg></a>
+        <a class="btn whatsapp-support" href="https://wa.me/2349038868629" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-button-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.496.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 0C5.495 0 .16.5.157 11.89c0 2.096.548 4.142 1.59 5.946L.1 24l6.235-1.661a11.88 11.88 0 0 0 5.709 1.456h.005c6.554 0 11.89-5.335 11.893-11.89A11.81 11.81 0 0 0 20.45 3.48 11.81 11.81 0 0 0 12.05 0m.005 21.785h-.004a9.87 9.87 0 0 1-5.03-1.373l-.361-.214-3.76.986 1.004-3.667-.235-.376a9.87 9.87 0 0 1-1.512-5.252c.003-5.445 4.435-9.877 9.884-9.877 2.64 0 5.12 1.03 6.986 2.898a9.82 9.82 0 0 1 2.898 6.99c-.003 5.445-4.435 9.877-9.87 9.877"></path></svg>Chat with support</a>
       </div>
     </aside>
     <main class="main">
@@ -307,28 +469,29 @@
       </header>
 
       <section class="view active" id="view-home" aria-labelledby="page-title">
-        <div class="welcome-row">
-          <div><h2>Simtek Hub, Your Number One Online Services Hub</h2><p>Get the digital support you need, all in one place.</p></div>
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <h2 id="home-hero-title">Simtek Hub, <span class="hero-highlight-orange">Your Number One</span> Online Services Hub</h2>
+            <p>Get the digital support you need, all in one place.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-view="services">Browse services <svg class="action-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"></path></svg></button>
+              <a class="btn btn-outline hero-support" href="https://wa.me/2349038868629" target="_blank" rel="noopener noreferrer"><svg class="whatsapp-button-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.496.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 0C5.495 0 .16.5.157 11.89c0 2.096.548 4.142 1.59 5.946L.1 24l6.235-1.661a11.88 11.88 0 0 0 5.709 1.456h.005c6.554 0 11.89-5.335 11.893-11.89A11.81 11.81 0 0 0 20.45 3.48 11.81 11.81 0 0 0 12.05 0m.005 21.785h-.004a9.87 9.87 0 0 1-5.03-1.373l-.361-.214-3.76.986 1.004-3.667-.235-.376a9.87 9.87 0 0 1-1.512-5.252c.003-5.445 4.435-9.877 9.884-9.877 2.64 0 5.12 1.03 6.986 2.898a9.82 9.82 0 0 1 2.898 6.99c-.003 5.445-4.435 9.877-9.87 9.877"></path></svg>Chat with support</a>
+            </div>
+            <ul class="hero-chips" aria-label="Featured service categories">
+              <li class="hero-chip"><svg class="hero-chip-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9.55 18-5.7-5.7 2.12-2.12 3.58 3.58 8.48-8.48 2.12 2.12z"></path></svg>NIN &amp; CAC Support</li>
+              <li class="hero-chip"><svg class="hero-chip-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9.55 18-5.7-5.7 2.12-2.12 3.58 3.58 8.48-8.48 2.12 2.12z"></path></svg>Exam Pins &amp; Design</li>
+              <li class="hero-chip"><svg class="hero-chip-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9.55 18-5.7-5.7 2.12-2.12 3.58 3.58 8.48-8.48 2.12 2.12z"></path></svg>Web &amp; Tech Help</li>
+            </ul>
+          </div>
           <span class="date-chip" id="current-date"></span>
         </div>
-        <div class="grid home-grid">
-          <article class="balance-card">
-            <div class="balance-head"><span>Available balance</span><button class="icon-button" id="balance-toggle" aria-label="Hide balance" title="Hide balance"><svg class="balance-toggle-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 4.5C6.5 4.5 2.5 8 1 12c1.5 4 5.5 7.5 11 7.5s9.5-3.5 11-7.5c-1.5-4-5.5-7.5-11-7.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"></path></svg></button></div>
-            <div class="balance-value-row"><strong class="balance-value" id="balance-value">₦0.00</strong><span class="estimate-tag">DEMO</span></div>
-            <p class="balance-note">No funds are held here. Estimates are not confirmed payments.</p>
-            <div class="balance-actions"><button class="btn btn-primary" id="add-funds"><svg class="action-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"></path></svg>Add funds</button><button class="btn btn-light" data-view="activity">View activity</button></div>
-          </article>
-          <article class="card account-card">
-            <div class="card-title-row"><h3>Payment reference</h3><span aria-hidden="true"><svg class="reference-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 2v4h4zM8 11v2h8v-2zm0 4v2h8v-2z"></path></svg></span></div>
-            <p>Your virtual account details will appear here when securely configured.</p>
-            <div class="account-reference"><span>Virtual account</span><strong>Not configured</strong></div>
-          </article>
-        </div>
         <div class="section-heading"><h2>Quick estimate</h2><button class="text-button" data-view="services">Browse services <svg class="action-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"></path></svg></button></div>
-        <form class="card calculator" id="calculator-form">
+        <form class="card calculator" id="calculator-form" novalidate>
           <div class="field service-field"><label for="calc-service">Choose a service</label><select id="calc-service" required></select></div>
-          <div class="field"><label for="calc-quantity">Quantity</label><input id="calc-quantity" type="number" min="1" max="1000" value="1" required></div>
-          <div class="field"><label for="calc-price">Unit price (₦)</label><input id="calc-price" type="number" min="0" step="0.01" value="0" required></div>
+          <div class="field"><label id="calc-quantity-label" for="calc-quantity">Quantity</label><input id="calc-quantity" type="number" min="1" max="1000" value="1" required></div>
+          <div class="field" id="calc-width-field" hidden><label for="calc-width">Width (ft)</label><input id="calc-width" type="number" min="0.01" step="0.01" value="1"></div>
+          <div class="field" id="calc-height-field" hidden><label for="calc-height">Height (ft)</label><input id="calc-height" type="number" min="0.01" step="0.01" value="1"></div>
+          <div class="field"><label for="calc-price">Unit price (₦)</label><input class="price-readonly" id="calc-price" type="number" min="0" step="100" value="0" readonly tabindex="-1" aria-readonly="true" required></div>
           <div class="total-box" id="calc-total" aria-live="polite">Estimate: ₦0.00</div>
           <button class="btn btn-primary" type="submit">Continue to order <svg class="action-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"></path></svg></button>
         </form>
@@ -341,7 +504,7 @@
       </section>
 
       <section class="view" id="view-services">
-        <div class="page-panel card" style="margin-bottom:18px"><h2 style="margin:0;font-size:22px">Services for your next step</h2><p class="page-intro">Choose a service to get an estimate and submit your request. Prices are editable estimates, not payment confirmations.</p><div class="field" style="max-width:440px"><label for="service-search">Find a service</label><input class="search-input" id="service-search" type="search" placeholder="Search services"></div></div>
+        <div class="page-panel card" style="margin-bottom:18px"><h2 style="margin:0;font-size:22px">Services for your next step</h2><p class="page-intro">Choose a service to get an estimate and submit your request. Prices are estimates; final amounts are confirmed by support.</p><div class="field" style="max-width:440px"><label for="service-search">Find a service</label><input class="search-input" id="service-search" type="search" placeholder="Search services"></div></div>
         <div class="service-groups" id="service-catalogue"></div>
         <p class="notice">Government and examination-related services are independent support services. SIMTEK HUB is not affiliated with NIMC, CAC, JAMB, WAEC or NECO.</p>
       </section>
@@ -349,7 +512,7 @@
       <section class="view" id="view-activity">
         <div class="page-panel card"><div class="card-title-row"><h2 style="margin:0;font-size:20px">Your activity</h2></div><p class="page-intro">Submitted requests and their latest available status.</p>
           <div class="toolbar"><input class="search-input" id="activity-search" type="search" placeholder="Search tracking code or service"><select class="search-input" id="activity-status" aria-label="Filter by status"><option value="">All statuses</option></select></div>
-          <div class="table-wrap"><table class="activity-table"><thead><tr><th>Tracking code</th><th>Service</th><th>Submitted</th><th>Status</th><th>Estimate</th></tr></thead><tbody id="activity-rows"></tbody></table></div>
+          <div class="table-wrap"><table class="activity-table"><thead><tr><th>Tracking code</th><th>Service</th><th>Submitted</th><th>Status</th><th>Estimate</th><th>Manage</th></tr></thead><tbody id="activity-rows"></tbody></table></div>
           <div class="empty-state" id="activity-empty">No submitted orders yet.</div>
         </div>
       </section>
@@ -359,28 +522,61 @@
           <form id="tracking-form" class="toolbar"><input id="tracking-search" class="search-input" type="search" placeholder="e.g. STH-A1B2" aria-label="Tracking code"><button class="btn btn-primary" type="submit">Search</button></form>
           <div id="tracking-result" class="tracking-result" aria-live="polite"></div>
         </article>
-        <div class="section-heading"><h2>Submitted jobs</h2></div><div class="card list-card"><div class="order-list" id="jobs-list"></div></div>
+        <div class="section-heading"><h2>Submitted jobs</h2><button class="text-button job-clear" type="button" data-clear-orders>Clear all test orders</button></div><div class="card list-card"><div class="order-list" id="jobs-list"></div></div>
       </section>
 
       <section class="view" id="view-menu">
-        <article class="card page-panel"><h2 style="margin:0;font-size:20px">More from SIMTEK HUB</h2><p class="page-intro">Support, service information and account options.</p>
+        <article class="card page-panel"><h2 style="margin:0;font-size:20px">More from SIMTEK HUB</h2><p class="page-intro">Support and service information.</p>
           <div class="menu-grid">
             <a class="menu-link" href="https://wa.me/2349038868629" target="_blank" rel="noopener noreferrer"><span><strong>WhatsApp support</strong><small>0903 886 8629</small></span><svg class="menu-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42L17.59 5H14zM19 19V12h2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7v2H5v14z"></path></svg></a>
             <a class="menu-link" href="mailto:simgraffix@gmail.com"><span><strong>Email us</strong><small>simgraffix@gmail.com</small></span><svg class="menu-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm2 .6v.2l8 6 8-6v-.2zM20 9l-8 6-8-6v10h16z"></path></svg></a>
             <button class="menu-link" data-view="services"><span><strong>Service catalogue</strong><small>Explore available services</small></span><svg class="menu-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 11h12.17l-5.59-5.59L12 4l8 8-8 8-1.41-1.41L16.17 13H4z"></path></svg></button>
-            <button class="menu-link" data-view="admin"><span><strong>Admin dashboard</strong><small>Restricted to authorized administrators</small></span><svg class="menu-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a5 5 0 0 0-5 5v3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"></path></svg></button>
+            <button class="menu-link" data-view="admin"><span><strong>Admin Page</strong><small>Restricted — Admin access only</small></span><svg class="menu-link-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m3 17.25 11.06-11.06 3.75 3.75L6.75 21H3zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75z"></path></svg></button>
           </div>
-          <p class="notice">Order information on this demo device is not synchronized to a server. Do not enter sensitive personal identity details unless a secure backend workflow is enabled.</p>
+          <p class="notice">Orders entered on this device are stored locally and are not synchronized to a server. Avoid submitting sensitive identity details until secure backend processing is enabled.</p>
         </article>
       </section>
 
       <section class="view" id="view-admin">
-        <article class="card admin-lock"><span class="lock-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a5 5 0 0 0-5 5v3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"></path></svg></span><h2 style="margin:0;font-size:20px">Admin access is protected</h2>
-          <p>Administrative tools are unavailable until Supabase Auth and server-side role-based Row Level Security are configured. This demo does not include a frontend password or grant administrative access from the browser.</p>
-          <p>Production setup should use Supabase Auth, admin roles enforced by database policies, a private attachment bucket named <strong>simtech-attachments</strong>, and verified payment webhooks. Never put a service-role key in this page.</p>
-          <a class="btn btn-outline" href="mailto:simgraffix@gmail.com?subject=SIMTEK%20HUB%20admin%20setup">Contact us about admin setup</a>
-        </article>
+        <div class="page-panel card">
+          <div class="card-title-row"><div><h2 style="margin:0;font-size:22px">Admin Page</h2><p class="admin-access-subtitle">Restricted — Admin access only</p></div><button class="btn btn-outline admin-lock" type="button" data-lock-admin>Lock / Exit Admin</button></div>
+          <p class="page-intro">Edit the service catalogue, prices, and locally saved customer jobs. The default PIN is 1234; change <code>ADMIN_PIN</code> in the application script. This front-end PIN is a convenience gate, not production security.</p>
+        </div>
+        <div class="admin-summary-grid" aria-label="Customer request summary">
+          <article class="card admin-stat-card"><span class="admin-stat-label">Total Contacts / Requests</span><strong class="admin-stat-value" id="admin-total-requests" aria-live="polite">0</strong></article>
+          <article class="card admin-stat-card"><span class="admin-stat-label">Completed</span><strong class="admin-stat-value" id="admin-completed-count" aria-live="polite">0</strong></article>
+          <article class="card admin-stat-card"><span class="admin-stat-label">Pending</span><strong class="admin-stat-value" id="admin-pending-count" aria-live="polite">0</strong></article>
+        </div>
+        <section class="card admin-panel" aria-labelledby="admin-services-title">
+          <div class="admin-panel-header"><h3 id="admin-services-title">Service &amp; Price Manager</h3><div class="admin-header-actions"><button class="btn btn-save-all" type="button" data-save-all-services><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h12l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 2v5h10V5zm1 8v6h8v-6z"></path></svg>Save All Changes</button><button class="btn btn-outline" type="button" data-reset-prices>Reset to default prices</button></div></div>
+          <p class="admin-note">Edit service details, then save an individual row or all pending changes.</p>
+          <form class="admin-add-form" id="admin-add-service-form" novalidate>
+            <div class="field"><label for="new-service-name">Service name</label><input id="new-service-name" name="name" maxlength="80" required></div>
+            <div class="field"><label for="new-service-category">Category</label><select id="new-service-category" name="category"><option>Identity &amp; Verification</option><option>Business &amp; Examination Support</option><option>Online Digital &amp; Creative Services</option></select></div>
+            <div class="field"><label for="new-service-mode">Pricing type</label><select id="new-service-mode" name="pricingMode"><option value="quantity">Standard per item/page</option><option value="area">Area: Width × Height × Qty</option><option value="batch">Batch: 50/100 pcs</option></select></div>
+            <div class="field" id="new-service-batch-field" hidden><label for="new-service-batch-size">Batch size</label><select id="new-service-batch-size" name="batchSize"><option value="50">50 pcs</option><option value="100">100 pcs</option></select></div>
+            <div class="field"><label for="new-service-price">Unit price (₦)</label><input id="new-service-price" name="price" type="number" min="0" step="100" value="0" required></div>
+            <button class="btn btn-primary" type="submit">+ Add Service</button>
+          </form>
+          <div class="admin-table-wrap" role="region" aria-label="Service and price table" tabindex="0"><table class="admin-table"><thead><tr><th>Service Name</th><th>Category</th><th>Pricing Type</th><th>Unit Price (₦)</th><th>Batch Size</th><th>Action</th></tr></thead><tbody id="admin-services-rows"></tbody></table></div>
+        </section>
+        <section class="card admin-panel" aria-labelledby="admin-orders-title">
+          <div class="admin-panel-header"><h3 id="admin-orders-title">Customer Orders &amp; Jobs</h3></div>
+          <p class="admin-note">Update status, quantity, dimensions, unit price, or total, then click Save on that order.</p>
+          <div class="admin-order-list" id="admin-orders-list"></div>
+        </section>
       </section>
+
+      <footer class="global-footer" aria-label="SIMTEK HUB contact and service information">
+        <div class="footer-brand"><strong>SIMTEK HUB</strong><span>Computer &amp; Digital Services</span></div>
+        <div class="footer-details">
+          <a class="footer-contact" href="https://wa.me/2349038868629" target="_blank" rel="noopener noreferrer">WhatsApp support · 0903 886 8629</a>
+          <p class="footer-hours">Business hours: Mon–Sat, 8:00 AM – 7:00 PM WAT</p>
+          <p><strong>Delivery &amp; Pickup note:</strong> Digital orders delivered online. Print &amp; physical items are available for pickup—clients arrange their own dispatch rider for delivery.</p>
+        </div>
+        <p class="footer-disclaimer">Government and examination-related services are independent support services. SIMTEK HUB is not affiliated with NIMC, CAC, JAMB, WAEC or NECO.</p>
+      </footer>
+
     </main>
     <nav class="mobile-nav" aria-label="Customer navigation">
       <button class="nav-button active" data-view="home"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.5 2 11h2v10h6v-6h4v6h6V11h2zM10 21v-6h4v6z"></path></svg></span>Home</button>
@@ -394,16 +590,51 @@
   <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
     <div class="dialog-inner" id="order-dialog-content"></div>
   </dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="app-dialog" id="admin-pin-dialog" aria-labelledby="admin-pin-title">
+    <form class="dialog-inner" id="admin-pin-form" novalidate>
+      <div class="dialog-heading">
+        <span class="dialog-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5.2 3.4 9.1 8 11 4.6-1.9 8-5.8 8-11V5zm0 4a3 3 0 0 1 3 3v1h1v6H8v-6h1V9a3 3 0 0 1 3-3zm-1 4h2V9a1 1 0 0 0-2 0z"></path></svg></span>
+        <div><h2 id="admin-pin-title">Admin access</h2><p>Enter your PIN to access the Admin Page.</p></div>
+      </div>
+      <div class="field dialog-field"><label for="admin-pin-input">Admin PIN</label><input id="admin-pin-input" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" aria-describedby="admin-pin-error" required></div>
+      <p class="dialog-error" id="admin-pin-error" role="alert" hidden>Incorrect PIN. Try again.</p>
+      <div class="dialog-actions"><button class="btn btn-outline" type="button" data-cancel-admin>Cancel</button><button class="btn btn-primary" type="submit">Unlock</button></div>
+    </form>
+  </dialog>
+  <dialog class="app-dialog" id="confirmation-dialog" aria-labelledby="confirmation-title">
+    <div class="dialog-inner" id="confirmation-dialog-content"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon" id="toast-icon" aria-hidden="true"></span><span id="toast-message"></span>
+  </div>
 
   <script id="simtech-core">
     globalThis.SimtechCore = (() => {
       const identityMethods = Object.freeze(["nin", "tel", "info"]);
       const identityServices = new Set(["nin-slip", "nin-validation", "vnin", "nin-modification", "ipe-delinking"]);
       const slipTypes = Object.freeze(["Long Slip", "Improved Slip", "Premium Slip", "Basic Slip"]);
+      const areaBasedServices = new Set(["banners", "stickers"]);
+      const batchBasedServices = new Set(["thank-you-cards", "delivery-stickers", "complementary-cards-50", "complementary-cards-100"]);
+      const perPageServices = new Set(["document-typing", "document-editing"]);
       const states = new Set(["Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno", "Cross River", "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu", "FCT", "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara", "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara"]);
       const maskDigits = (value) => `•••••••${String(value).replace(/\D/g, "").slice(-4)}`;
       const maskName = (value) => String(value).trim().split(/\s+/).map((part) => `${part.charAt(0)}${"•".repeat(Math.max(3, part.length - 1))}`).join(" ");
+
+      function getPricingMode(serviceId, pricingMode) {
+        if (["quantity", "pages", "area", "batch"].includes(pricingMode)) return pricingMode;
+        if (areaBasedServices.has(serviceId)) return "area";
+        if (batchBasedServices.has(serviceId)) return "batch";
+        if (perPageServices.has(serviceId)) return "pages";
+        return "quantity";
+      }
+
+      function calculateOrderTotal(input = {}) {
+        const quantity = Number(input.quantity);
+        const unitPrice = Number(input.unitPrice);
+        const area = getPricingMode(input.serviceId, input.pricingMode) === "area" ? Number(input.width) * Number(input.height) : 1;
+        const total = quantity * area * unitPrice;
+        return Number.isFinite(total) ? total : 0;
+      }
 
       function validateIdentityLookup(method, data = {}) {
         const errors = {};
@@ -434,17 +665,19 @@
         const errors = {};
         const name = String(input.customerName ?? "").trim();
         const phone = String(input.phone ?? "").replace(/\D/g, "");
-        const email = String(input.email ?? "").trim();
         const quantity = Number(input.quantity);
         const unitPrice = Number(input.unitPrice);
         const serviceId = String(input.serviceId ?? "").trim();
         const delivery = String(input.delivery ?? "Digital / online");
+        const pricingMode = getPricingMode(serviceId, input.pricingMode);
+        const width = Number(input.width);
+        const height = Number(input.height);
         if (name.length < 2) errors.customerName = "Enter your name.";
         if (!/^\d{10,15}$/.test(phone)) errors.phone = "Enter a phone number with 10 to 15 digits.";
-        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = "Enter a valid email address.";
         if (!serviceId) errors.serviceId = "Choose a service.";
         if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1000) errors.quantity = "Quantity must be between 1 and 1,000.";
         if (!Number.isFinite(unitPrice) || unitPrice < 0 || unitPrice > 100000000) errors.unitPrice = "Enter a valid unit price.";
+        if (pricingMode === "area" && (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0)) errors.dimensions = "Enter a valid width and height in feet.";
         if (serviceId === "nin-slip" && !slipTypes.includes(input.slipType)) errors.slipType = "Choose a NIN slip type.";
         if (!["Digital / online", "Discuss with support"].includes(delivery)) errors.delivery = "Choose an online delivery preference.";
         const category = String(input.category ?? "");
@@ -453,7 +686,7 @@
           identity = validateIdentityLookup(input.identityMethod, input.identityData);
           Object.assign(errors, identity.errors);
         }
-        return { valid: Object.keys(errors).length === 0, errors, activeIdentityFields: identity.data, estimatedTotal: Number.isFinite(quantity * unitPrice) ? quantity * unitPrice : 0 };
+        return { valid: Object.keys(errors).length === 0, errors, activeIdentityFields: identity.data, estimatedTotal: calculateOrderTotal(input) };
       }
 
       function createOrderRecord(input = {}, options = {}) {
@@ -480,15 +713,17 @@
           serviceName: String(input.serviceName || input.serviceId),
           slipType: input.serviceId === "nin-slip" ? String(input.slipType) : undefined,
           category: String(input.category || ""),
+          pricingMode: getPricingMode(input.serviceId, input.pricingMode),
           customerName: maskName(input.customerName),
           phone: maskDigits(input.phone),
           quantity: Number(input.quantity),
           unitPrice: Number(input.unitPrice),
-          estimatedTotal: Number(input.quantity) * Number(input.unitPrice),
+          estimatedTotal: validation.estimatedTotal,
+          width: getPricingMode(input.serviceId, input.pricingMode) === "area" ? Number(input.width) : undefined,
+          height: getPricingMode(input.serviceId, input.pricingMode) === "area" ? Number(input.height) : undefined,
           delivery: String(input.delivery || "Digital / online"),
           verification,
           status: "Received",
-          paymentStatus: "Estimate only",
           createdAt: now.toISOString(),
           adminNote: ""
         };
@@ -504,11 +739,7 @@
         });
       }
 
-      function applyClientWalletAction(currentBalance) {
-        return Number.isFinite(Number(currentBalance)) ? Number(currentBalance) : 0;
-      }
-
-      return Object.freeze({ validateIdentityLookup, validateOrderInput, createOrderRecord, removeDuplicateServices, applyClientWalletAction });
+      return Object.freeze({ validateIdentityLookup, validateOrderInput, createOrderRecord, removeDuplicateServices, getPricingMode, calculateOrderTotal });
     })();
   </script>
   <script>
@@ -517,6 +748,8 @@
       const ICON_PATHS = Object.freeze({
         document: '<path fill-rule="evenodd" d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 2v4h4zM8 11h8v2H8zm0 4h8v2H8z"></path>',
         check: '<path d="m9.55 18-5.7-5.7 2.12-2.12 3.58 3.58 8.48-8.48 2.12 2.12z"></path>',
+        save: '<path d="M5 3h12l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2 2v5h10V5zm1 8v6h8v-6z"></path>',
+        warning: '<path fill-rule="evenodd" d="M12 2 1.5 21h21zM11 8h2v7h-2zm0 9h2v2h-2z"></path>',
         badge: '<path fill-rule="evenodd" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm5 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm-4 9a4 4 0 0 1 8 0zm9-8h5v2h-5zm0 4h5v2h-5z"></path>',
         edit: '<path d="m3 17.25 11.06-11.06 3.75 3.75L6.75 21H3zM20.71 7.04a1 1 0 0 0 0-1.42l-2.34-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75z"></path>',
         link: '<path d="M7.05 14.12a4 4 0 0 1 0-5.66l3.54-3.54a4 4 0 0 1 5.66 5.66l-1.42 1.41-1.41-1.41 1.41-1.42A2 2 0 1 0 12 6.33l-3.54 3.54a2 2 0 0 0 0 2.83zm9.9-4.24a4 4 0 0 1 0 5.66l-3.54 3.54a4 4 0 0 1-5.66-5.66l1.42-1.41 1.41 1.41-1.41 1.42A2 2 0 1 0 12 17.67l3.54-3.54a2 2 0 0 0 0-2.83zM8 13l5-5 1.41 1.41-5 5z"></path>',
@@ -534,69 +767,254 @@
         sun: '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm-1-5h2v3h-2zm0 17h2v3h-2zM2 11h3v2H2zm17 0h3v2h-3zM4.93 4.93l1.42-1.42 2.12 2.12-1.42 1.42zm11.31 11.31 1.42-1.42 2.12 2.12-1.42 1.42zM16.24 5.63l2.12-2.12 1.42 1.42-2.12 2.12zM4.22 18.36l2.12-2.12 1.42 1.42-2.12 2.12z"></path>',
         chevronLeft: '<path d="m14.7 5.3-1.4-1.4-8 8 8 8 1.4-1.4L8.1 12z"></path>',
         chevronRight: '<path d="m9.3 18.7 1.4 1.4 8-8-8-8-1.4 1.4 6.6 6.6z"></path>',
-        close: '<path d="m5.4 4 6.6 6.6L18.6 4 20 5.4 13.4 12l6.6 6.6-1.4 1.4-6.6-6.6L5.4 20 4 18.6 10.6 12 4 5.4z"></path>',
-        lock: '<path fill-rule="evenodd" d="M12 2a5 5 0 0 0-5 5v3H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"></path>'
+        close: '<path d="m5.4 4 6.6 6.6L18.6 4 20 5.4 13.4 12l6.6 6.6-1.4 1.4-6.6-6.6L5.4 20 4 18.6 10.6 12 4 5.4z"></path>'
       });
       function iconMarkup(name, className) {
         const path = ICON_PATHS[name];
         if (!path) throw new Error(`Unknown icon: ${name}`);
         return `<svg class="${className}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${path}</svg>`;
       }
+      const SERVICE_PRICES = Object.freeze({
+        "Brand & Graphic Design": 5000,
+        "Digital Flyers": 5000,
+        "Digital Business Cards": 5000,
+        "Banner / Flyer Design": 5000,
+        "Complementary / Business Cards (50 pcs batch)": 30000,
+        "Complementary / Business Cards (100 pcs batch)": 50000,
+        "Document Typing (per page)": 1000,
+        "Document Editing (per page)": 1500,
+        "Document Formatting": 3000,
+        "Regular CV Creation": 2000,
+        "Resume Creation": 4000,
+        "CV & Document Formatting": 3000,
+        "NIN Slip & Digital ID": 3000,
+        "NIN Validation": 2500,
+        "CAC Name Reservation": 3500,
+        "Remote Tech & Office Support": 1500,
+        "Online Browsing / Remote Support (30 mins)": 1000,
+        "Online Browsing / Remote Support (1 hour)": 1500,
+        "Plastic ID Cards (each)": 3000,
+        "Stickers (per sq. ft.)": 500,
+        "Banners (per sq. ft.)": 400,
+        "A6 Thank-You Cards (50 pcs batch)": 12500,
+        "A6 Delivery Stickers (50 pcs batch)": 6000
+      });
       const SERVICES = SimtechCore.removeDuplicateServices([
-        { id: "nin-slip", name: "NIN Slip & Digital ID", category: "Identity & Verification", icon: "document", price: 0 },
-        { id: "nin-validation", name: "NIN Validation", category: "Identity & Verification", icon: "check", price: 0 },
+        { id: "nin-slip", name: "NIN Slip & Digital ID", category: "Identity & Verification", icon: "document" },
+        { id: "nin-validation", name: "NIN Validation", category: "Identity & Verification", icon: "check" },
         { id: "vnin", name: "vNIN", category: "Identity & Verification", icon: "badge", price: 0 },
         { id: "nin-modification", name: "NIN Modification", category: "Identity & Verification", icon: "edit", price: 0 },
         { id: "ipe-delinking", name: "IPE / Delinking", category: "Identity & Verification", icon: "link", price: 0 },
         { id: "cac-registration", name: "CAC Business Name Registration", category: "Business & Examination Support", icon: "building", price: 0 },
-        { id: "cac-reservation", name: "CAC Name Reservation", category: "Business & Examination Support", icon: "search", price: 0 },
+        { id: "cac-reservation", name: "CAC Name Reservation", category: "Business & Examination Support", icon: "search" },
         { id: "exam-pins", name: "JAMB / WAEC / NECO Pins & Support", category: "Business & Examination Support", icon: "document", price: 0 },
-        { id: "flyers", name: "Digital Flyers", category: "Online Digital & Creative Services", icon: "image", price: 0 },
-        { id: "business-cards", name: "Digital Business Cards", category: "Online Digital & Creative Services", icon: "card", price: 0 },
+        { id: "flyers", name: "Digital Flyers", category: "Online Digital & Creative Services", icon: "image" },
+        { id: "business-cards", name: "Digital Business Cards", category: "Online Digital & Creative Services", icon: "card" },
+        { id: "banner-flyer-design", name: "Banner / Flyer Design", category: "Online Digital & Creative Services", icon: "image" },
         { id: "nigerian-cv", name: "CV & Document Formatting", category: "Online Digital & Creative Services", icon: "document", price: 0 },
-        { id: "graphic-design", name: "Brand & Graphic Design", category: "Online Digital & Creative Services", icon: "sparkles", price: 0 },
+        { id: "graphic-design", name: "Brand & Graphic Design", category: "Online Digital & Creative Services", icon: "sparkles" },
         { id: "website-setup", name: "Website Setup", category: "Online Digital & Creative Services", icon: "code", price: 0 },
-        { id: "computer-support", name: "Remote Tech & Office Support", category: "Online Digital & Creative Services", icon: "support", price: 0 },
-        { id: "ai-video", name: "AI Video & Shorts", category: "Online Digital & Creative Services", icon: "video", price: 0 }
-      ]);
+        { id: "computer-support", name: "Remote Tech & Office Support", category: "Online Digital & Creative Services", icon: "support" },
+        { id: "ai-video", name: "AI Video & Shorts", category: "Online Digital & Creative Services", icon: "video", price: 0 },
+        { id: "document-typing", name: "Document Typing (per page)", category: "Online Digital & Creative Services", icon: "document" },
+        { id: "document-editing", name: "Document Editing (per page)", category: "Online Digital & Creative Services", icon: "edit" },
+        { id: "document-formatting", name: "Document Formatting", category: "Online Digital & Creative Services", icon: "document" },
+        { id: "regular-cv", name: "Regular CV Creation", category: "Online Digital & Creative Services", icon: "document" },
+        { id: "resume", name: "Resume Creation", category: "Online Digital & Creative Services", icon: "document" },
+        { id: "browsing-30", name: "Online Browsing / Remote Support (30 mins)", category: "Online Digital & Creative Services", icon: "support" },
+        { id: "browsing-60", name: "Online Browsing / Remote Support (1 hour)", category: "Online Digital & Creative Services", icon: "support" },
+        { id: "plastic-id", name: "Plastic ID Cards (each)", category: "Online Digital & Creative Services", icon: "card" },
+        { id: "stickers", name: "Stickers (per sq. ft.)", category: "Online Digital & Creative Services", icon: "image" },
+        { id: "banners", name: "Banners (per sq. ft.)", category: "Online Digital & Creative Services", icon: "image" },
+        { id: "thank-you-cards", name: "A6 Thank-You Cards (50 pcs batch)", category: "Online Digital & Creative Services", icon: "card", batchSize: 50 },
+        { id: "delivery-stickers", name: "A6 Delivery Stickers (50 pcs batch)", category: "Online Digital & Creative Services", icon: "image", batchSize: 50 },
+        { id: "complementary-cards-50", name: "Complementary / Business Cards (50 pcs batch)", category: "Online Digital & Creative Services", icon: "card", batchSize: 50 },
+        { id: "complementary-cards-100", name: "Complementary / Business Cards (100 pcs batch)", category: "Online Digital & Creative Services", icon: "card", batchSize: 100 }
+      ].map((service) => ({ ...service, price: SERVICE_PRICES[service.name] ?? 0 })));
       const STATUSES = ["Received", "In Progress", "Ready", "Completed", "Pending", "Failed"];
+      const JOB_MANAGEMENT_STATUSES = ["Pending", "Received", "In Progress", "Completed"];
+      const SERVICE_CATEGORIES = ["Identity & Verification", "Business & Examination Support", "Online Digital & Creative Services"];
+      const SERVICE_ICONS = ["document", "check", "badge", "edit", "link", "building", "search", "image", "card", "sparkles", "code", "support", "video"];
       const STORAGE_KEY = "simtech-hub-demo";
-      const state = { view: "home", balanceHidden: false, sidebarCollapsed: false, orders: [], theme: "light" };
+      const COMPAT_STORAGE_KEY = "simtek-hub-state";
+      const ACTIVE_VIEW_KEY = "simtek_active_tab";
+      const ADMIN_SESSION_KEY = "simtek_admin_unlocked";
+      const VALID_VIEWS = ["home", "services", "activity", "jobs", "menu", "admin"];
+      const ADMIN_PIN = "1234";
+      const DEFAULT_SERVICES = SERVICES.map((service) => ({ ...service, pricingMode: SimtechCore.getPricingMode(service.id) }));
+      const SERVICE_RATE_CORRECTION_VERSION = 1;
+      const SERVICE_RATE_CORRECTIONS = new Map([["nin-slip", 3000], ["resume", 4000]]);
+      let activeServices = DEFAULT_SERVICES.map((service) => ({ ...service }));
+      function readAdminSession() {
+        try {
+          return sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
+        } catch (error) {
+          console.error("Could not read the SIMTEK HUB admin session.", error);
+          return false;
+        }
+      }
+      const state = { view: "home", balanceHidden: false, sidebarCollapsed: false, adminUnlocked: readAdminSession(), orders: [], theme: "light" };
+      let savedState = {};
       const $ = (selector, root = document) => root.querySelector(selector);
       const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
       const currency = (amount) => new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN" }).format(Number(amount) || 0);
       const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+      const normalizeServices = (services) => SimtechCore.removeDuplicateServices((Array.isArray(services) ? services : []).flatMap((service) => {
+        if (!service || typeof service !== "object") return [];
+        const id = String(service.id || "").trim();
+        const name = String(service.name || "").trim();
+        if (!/^[a-z0-9-]+$/.test(id) || !name) return [];
+        const category = SERVICE_CATEGORIES.includes(service.category) ? service.category : SERVICE_CATEGORIES[2];
+        const pricingMode = SimtechCore.getPricingMode(id, service.pricingMode);
+        const price = Number(service.price);
+        return [{
+          id, name, category,
+          icon: SERVICE_ICONS.includes(service.icon) ? service.icon : "sparkles",
+          price: Number.isFinite(price) && price >= 0 ? price : 0,
+          pricingMode,
+          batchSize: Number(service.batchSize) === 100 ? 100 : 50
+        }];
+      }));
       const persist = () => {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          savedState = {
+            ...savedState,
             theme: state.theme,
             orders: state.orders,
-            preferences: { balanceHidden: state.balanceHidden, sidebarCollapsed: state.sidebarCollapsed }
-          }));
+            services: activeServices,
+            preferences: {
+              ...savedState.preferences,
+              balanceHidden: state.balanceHidden,
+              sidebarCollapsed: state.sidebarCollapsed
+            }
+          };
+          const serialized = JSON.stringify(savedState);
+          localStorage.setItem(STORAGE_KEY, serialized);
+          if (localStorage.getItem(COMPAT_STORAGE_KEY) !== null) {
+            localStorage.setItem(COMPAT_STORAGE_KEY, serialized);
+          }
+          return true;
         } catch (error) {
-          showToast("This browser could not save demo preferences.");
-          console.error("Could not save SIMTEK HUB demo data.", error);
+          showToast("This browser could not save your preferences.", "error");
+          console.error("Could not save SIMTEK HUB application state.", error);
+          return false;
         }
+      };
+      const mergeStoredState = (original, compatible) => {
+        const merged = { ...original, ...compatible };
+        for (const key of new Set([...Object.keys(original), ...Object.keys(compatible)])) {
+          if (!Array.isArray(original[key]) || !Array.isArray(compatible[key])) continue;
+          if (key === "orders") {
+            const byTrackingCode = new Map();
+            for (const order of [...original.orders, ...compatible.orders]) {
+              if (!order || typeof order !== "object") continue;
+              const prior = byTrackingCode.get(order.trackingCode);
+              byTrackingCode.set(order.trackingCode, prior ? { ...prior, ...order } : order);
+            }
+            merged.orders = [...byTrackingCode.values()].sort((first, second) => {
+              const firstDate = Date.parse(first.createdAt) || 0;
+              const secondDate = Date.parse(second.createdAt) || 0;
+              return secondDate - firstDate;
+            });
+          } else if (key === "services") {
+            merged.services = original.services;
+          } else {
+            const values = [...original[key]];
+            for (const value of compatible[key]) {
+              if (!values.some((existing) => JSON.stringify(existing) === JSON.stringify(value))) values.push(value);
+            }
+            merged[key] = values;
+          }
+        }
+        merged.preferences = { ...original.preferences, ...compatible.preferences };
+        return merged;
       };
       const load = () => {
         try {
-          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-          state.theme = saved.theme === "dark" ? "dark" : "light";
-          state.balanceHidden = Boolean(saved.preferences?.balanceHidden);
-          state.sidebarCollapsed = Boolean(saved.preferences?.sidebarCollapsed);
-          state.orders = Array.isArray(saved.orders) ? saved.orders.filter((order) => order && /^STH-[A-Z0-9]{4}$/.test(order.trackingCode)) : [];
+          const original = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          const compatible = JSON.parse(localStorage.getItem(COMPAT_STORAGE_KEY) || "{}");
+          savedState = mergeStoredState(original, compatible);
+          state.theme = savedState.theme === "dark" ? "dark" : "light";
+          state.balanceHidden = Boolean(savedState.preferences?.balanceHidden);
+          state.sidebarCollapsed = Boolean(savedState.preferences?.sidebarCollapsed);
+          state.orders = Array.isArray(savedState.orders) ? savedState.orders.filter((order) => order && /^STH-[A-Z0-9]{4}$/.test(order.trackingCode)) : [];
+          const hasStoredServices = Array.isArray(savedState.services);
+          const storedServices = normalizeServices(hasStoredServices ? savedState.services : DEFAULT_SERVICES);
+          activeServices = storedServices.length ? storedServices : DEFAULT_SERVICES.map((service) => ({ ...service }));
+          const needsRateCorrection = Number(savedState.serviceRateCorrectionVersion) !== SERVICE_RATE_CORRECTION_VERSION;
+          if (needsRateCorrection) {
+            activeServices = activeServices.map((service) => SERVICE_RATE_CORRECTIONS.has(service.id)
+              ? { ...service, price: SERVICE_RATE_CORRECTIONS.get(service.id) }
+              : service);
+            if (savedState.quickEstimate && typeof savedState.quickEstimate === "object" &&
+                SERVICE_RATE_CORRECTIONS.has(savedState.quickEstimate.serviceId)) {
+              savedState.quickEstimate.unitPrice = String(SERVICE_RATE_CORRECTIONS.get(savedState.quickEstimate.serviceId));
+            }
+            savedState.serviceRateCorrectionVersion = SERVICE_RATE_CORRECTION_VERSION;
+          }
+          if (!hasStoredServices || !storedServices.length || needsRateCorrection) persist();
         } catch (error) {
           state.orders = [];
-          console.error("Could not load SIMTEK HUB demo data.", error);
+          activeServices = DEFAULT_SERVICES.map((service) => ({ ...service }));
+          console.error("Could not load SIMTEK HUB application state.", error);
         }
       };
       let toastTimer;
-      function showToast(message) {
+      let pendingConfirmation = null;
+      let confirmationTrigger = null;
+      function showToast(message, type = "success") {
         const toast = $("#toast");
-        toast.textContent = message;
+        toast.dataset.type = type;
+        toast.classList.toggle("toast-error", type === "error");
+        $("#toast-icon").innerHTML = iconMarkup(type === "error" ? "warning" : "check", "toast-solid-icon");
+        $("#toast-message").textContent = message;
         toast.classList.add("show");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+      function writeAdminSession(unlocked) {
+        try {
+          if (unlocked) sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+          else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+          return true;
+        } catch (error) {
+          console.error("Could not update the SIMTEK HUB admin session.", error);
+          showToast("Admin access could not be updated for this browser session.", "error");
+          return false;
+        }
+      }
+      function isAdminUnlocked() {
+        state.adminUnlocked = readAdminSession();
+        return state.adminUnlocked;
+      }
+      function openAdminPinDialog() {
+        $("#admin-pin-input").value = "";
+        $("#admin-pin-error").hidden = true;
+        $("#admin-pin-input").removeAttribute("aria-invalid");
+        const dialog = $("#admin-pin-dialog");
+        if (!dialog.open) dialog.showModal();
+        $("#admin-pin-input").focus();
+      }
+      function requestConfirmation({ title, message, confirmLabel = "Confirm", action }) {
+        if (typeof action !== "function") return;
+        const dialog = $("#confirmation-dialog");
+        confirmationTrigger = document.activeElement;
+        pendingConfirmation = action;
+        $("#confirmation-dialog-content").innerHTML = `<div class="dialog-heading">
+          <span class="dialog-icon" aria-hidden="true">${iconMarkup("warning", "dialog-warning-icon")}</span>
+          <div><h2 id="confirmation-title">${escapeHtml(title)}</h2><p>SIMTEK HUB · Please confirm this action</p></div>
+        </div>
+        <p class="confirmation-copy">${escapeHtml(message)}</p>
+        <div class="dialog-actions"><button class="btn btn-outline" type="button" data-confirm-cancel>Cancel</button><button class="btn btn-danger" type="button" data-confirm-action>${escapeHtml(confirmLabel)}</button></div>`;
+        if (!dialog.open) dialog.showModal();
+        dialog.querySelector("[data-confirm-cancel]").focus();
+      }
+      function closeConfirmation(runAction = false) {
+        const action = runAction ? pendingConfirmation : null;
+        pendingConfirmation = null;
+        const dialog = $("#confirmation-dialog");
+        if (dialog.open) dialog.close();
+        if (action) action();
       }
       function renderSidebarToggle() {
         $("#app-shell").classList.toggle("sidebar-collapsed", state.sidebarCollapsed);
@@ -611,17 +1029,64 @@
         $("#theme-toggle").setAttribute("aria-label", state.theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
         $("#theme-toggle").title = state.theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
       }
-      function setView(view) {
-        if (!$("#view-" + view)) return;
+      function saveActiveView(view) {
+        try {
+          localStorage.setItem(ACTIVE_VIEW_KEY, view);
+        } catch (error) {
+          console.error("Could not save the active SIMTEK HUB view.", error);
+          showToast("This browser could not save your active dashboard view.", "error");
+        }
+      }
+      function setView(view, options = {}) {
+        if (!VALID_VIEWS.includes(view) || !$("#view-" + view)) return false;
+        if (view === "admin" && !isAdminUnlocked()) {
+          openAdminPinDialog();
+          setView("home");
+          return false;
+        }
         state.view = view;
         $$(".view").forEach((section) => section.classList.toggle("active", section.id === "view-" + view));
         $$("[data-view]").forEach((button) => button.classList.toggle("active", button.dataset.view === view));
-        $("#page-title").textContent = ({ home: "Home", services: "Services", activity: "Activity", jobs: "Jobs", menu: "Menu", admin: "Admin" })[view];
+        $("#page-title").textContent = ({ home: "Home", services: "Services", activity: "Activity", jobs: "Jobs", menu: "Menu", admin: "Admin Page" })[view];
         window.scrollTo({ top: 0, behavior: "smooth" });
         if (view === "activity") renderActivity();
         if (view === "jobs") renderJobs();
+        if (view === "admin") renderAdmin();
+        saveActiveView(view);
+        if (options.updateHash !== false && window.location.hash !== `#${view}`) window.location.hash = view;
+        return true;
       }
-      function serviceById(id) { return SERVICES.find((service) => service.id === id); }
+      function getRequestedView() {
+        const hashView = window.location.hash.slice(1).toLowerCase();
+        if (VALID_VIEWS.includes(hashView)) return hashView;
+        try {
+          const storedView = String(localStorage.getItem(ACTIVE_VIEW_KEY) || "").toLowerCase();
+          if (VALID_VIEWS.includes(storedView)) return storedView;
+        } catch (error) {
+          console.error("Could not read the saved SIMTEK HUB view.", error);
+          showToast("This browser could not restore your active dashboard view.", "error");
+        }
+        return "home";
+      }
+      function restoreViewFromLocation() {
+        const requestedView = getRequestedView();
+        if (requestedView === "admin" && !isAdminUnlocked()) {
+          setView("admin", { updateHash: false });
+          return;
+        }
+        if (requestedView !== state.view && !setView(requestedView, { updateHash: false })) {
+          return;
+        }
+        saveActiveView(requestedView);
+        if (window.location.hash !== `#${requestedView}`) window.location.hash = requestedView;
+      }
+      function serviceById(id) { return activeServices.find((service) => service.id === id); }
+      function getServicePricingMode(service) { return SimtechCore.getPricingMode(service.id, service.pricingMode); }
+      function quantityLabelFor(service) {
+        const pricingMode = getServicePricingMode(service);
+        if (pricingMode === "batch") return `Batches (${service.batchSize || 50} pcs each)`;
+        return pricingMode === "pages" || /\bper page\b/i.test(service.name) ? "Pages" : "Quantity";
+      }
       function statusClass(status) { return "status-" + String(status).toLowerCase().replace(/\s+/g, "-"); }
       function formatDate(date) {
         const parsed = new Date(date);
@@ -642,32 +1107,44 @@
         });
       }
       function renderStatus(status) { return `<span class="status ${statusClass(status)}">${escapeHtml(status)}</span>`; }
+      function renderJobControls(order, includeQuickActions = false) {
+        const currentStatus = String(order.status || "Received");
+        const currentOption = JOB_MANAGEMENT_STATUSES.includes(currentStatus) ? "" : `<option value="${escapeHtml(currentStatus)}" selected disabled>${escapeHtml(currentStatus)} (current)</option>`;
+        const statusOptions = JOB_MANAGEMENT_STATUSES.map((status) => `<option value="${status}" ${status === currentStatus ? "selected" : ""}>${status}</option>`).join("");
+        const quickStatusActions = includeQuickActions ? `<button class="job-quick-status job-quick-pending${currentStatus === "Pending" ? " is-active" : ""}" type="button" data-set-order-status="Pending" data-order-code="${escapeHtml(order.trackingCode)}" aria-label="Mark ${escapeHtml(order.trackingCode)} Pending" aria-pressed="${currentStatus === "Pending"}">${iconMarkup("warning", "btn-icon")}Mark Pending</button><button class="job-quick-status job-quick-completed${currentStatus === "Completed" ? " is-active" : ""}" type="button" data-set-order-status="Completed" data-order-code="${escapeHtml(order.trackingCode)}" aria-label="Mark ${escapeHtml(order.trackingCode)} Completed" aria-pressed="${currentStatus === "Completed"}">${iconMarkup("check", "btn-icon")}Mark Completed</button>` : "";
+        return `<div class="job-controls"><select class="job-status-select" data-order-status="${escapeHtml(order.trackingCode)}" aria-label="Update status for ${escapeHtml(order.trackingCode)}">${currentOption}${statusOptions}</select><button class="btn btn-save job-save" type="button" data-save-order="${escapeHtml(order.trackingCode)}" aria-label="Save changes for ${escapeHtml(order.trackingCode)}"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICON_PATHS.save}</svg>Save</button>${quickStatusActions}<button class="btn job-delete" type="button" data-delete-order="${escapeHtml(order.trackingCode)}" aria-label="Delete ${escapeHtml(order.trackingCode)}">Delete</button></div>`;
+      }
       function getOrderDisplayName(order) {
-        return order.slipType ? `${order.serviceName} · ${order.slipType}` : order.serviceName;
+        const details = [];
+        if (order.slipType) details.push(order.slipType);
+        if (Number.isFinite(Number(order.width)) && Number.isFinite(Number(order.height))) details.push(`${order.width} × ${order.height} ft`);
+        return details.length ? `${order.serviceName} · ${details.join(" · ")}` : order.serviceName;
       }
       function renderOrderRow(order) {
         return `<div class="order-row"><div><strong>${escapeHtml(getOrderDisplayName(order))}</strong><small>${escapeHtml(order.trackingCode)} · ${escapeHtml(formatDate(order.createdAt))}</small></div>${renderStatus(order.status)}</div>`;
       }
+      function renderJobRow(order, includeQuickActions = false) {
+        const editor = isAdminUnlocked() ? renderOrderEditor(order) : "";
+        return `<div class="order-row job-row${editor ? " is-editing" : ""}" data-order-row="${escapeHtml(order.trackingCode)}"><div class="job-row-info"><div><strong>${escapeHtml(getOrderDisplayName(order))}</strong><small>${escapeHtml(order.trackingCode)} · ${escapeHtml(formatDate(order.createdAt))} · ${currency(order.estimatedTotal)} estimate</small></div>${renderStatus(order.status)}</div>${renderJobControls(order, includeQuickActions)}${editor}</div>`;
+      }
       function renderHome() {
         $("#current-date").textContent = new Intl.DateTimeFormat("en-NG", { weekday: "short", day: "numeric", month: "short", year: "numeric" }).format(new Date());
-        $("#balance-value").textContent = state.balanceHidden ? "₦••••••" : currency(0);
-        $("#balance-toggle").setAttribute("aria-label", state.balanceHidden ? "Show balance" : "Hide balance");
-        $("#balance-toggle").title = state.balanceHidden ? "Show balance" : "Hide balance";
         $("#recent-activity").innerHTML = state.orders.length ? state.orders.slice(0, 3).map(renderOrderRow).join("") : '<div class="empty-state">Your recent activity will appear here.</div>';
         $("#recent-jobs").innerHTML = state.orders.length ? state.orders.slice(0, 3).map(renderOrderRow).join("") : '<div class="empty-state">No jobs submitted yet. Your tracking codes will show here.</div>';
       }
       function renderServices(query = "") {
         const normalized = query.trim().toLowerCase();
-        const groups = [...new Set(SERVICES.map((service) => service.category))];
+        const groups = [...new Set(activeServices.map((service) => service.category))];
         $("#service-catalogue").innerHTML = groups.map((group) => {
-          const items = SERVICES.filter((service) => service.category === group && service.name.toLowerCase().includes(normalized));
+          const items = activeServices.filter((service) => service.category === group && service.name.toLowerCase().includes(normalized));
           if (!items.length) return "";
           return `<article class="card service-group"><h3>${escapeHtml(group)}</h3><div class="service-grid">${items.map((service) => `<button class="service-item" data-order-service="${escapeHtml(service.id)}"><span class="shortcut-icon">${iconMarkup(service.icon, "service-icon")}</span><span><strong>${escapeHtml(service.name)}</strong><small>Tap to get an estimate</small></span></button>`).join("")}</div></article>`;
         }).join("") || '<div class="card empty-state">No services match your search.</div>';
         addNativeTooltips($("#service-catalogue"));
       }
       function renderShortcuts() {
-        const picks = ["nin-validation", "exam-pins", "flyers", "website-setup"].map(serviceById);
+        const picks = ["nin-validation", "exam-pins", "flyers", "website-setup"].map(serviceById).filter(Boolean);
+        if (!picks.length) picks.push(...activeServices.slice(0, 4));
         $("#service-shortcuts").innerHTML = picks.map((service) => `<button class="shortcut" data-order-service="${service.id}"><span class="shortcut-icon">${iconMarkup(service.icon, "service-icon")}</span><span><strong>${escapeHtml(service.name)}</strong><small>Get started ${iconMarkup("arrow", "action-icon")}</small></span></button>`).join("");
         addNativeTooltips($("#service-shortcuts"));
       }
@@ -675,12 +1152,462 @@
         const query = $("#activity-search").value.trim().toLowerCase();
         const status = $("#activity-status").value;
         const orders = state.orders.filter((order) => (!status || order.status === status) && (!query || `${order.trackingCode} ${getOrderDisplayName(order)}`.toLowerCase().includes(query)));
-        $("#activity-rows").innerHTML = orders.map((order) => `<tr><td><button class="text-button" data-track="${escapeHtml(order.trackingCode)}">${escapeHtml(order.trackingCode)}</button></td><td>${escapeHtml(getOrderDisplayName(order))}</td><td>${escapeHtml(formatDate(order.createdAt))}</td><td>${renderStatus(order.status)}</td><td>${currency(order.estimatedTotal)} <small>(estimate)</small></td></tr>`).join("");
+        $("#activity-rows").innerHTML = orders.map((order) => `<tr data-order-row="${escapeHtml(order.trackingCode)}"><td><button class="text-button" data-track="${escapeHtml(order.trackingCode)}">${escapeHtml(order.trackingCode)}</button></td><td>${escapeHtml(getOrderDisplayName(order))}</td><td>${escapeHtml(formatDate(order.createdAt))}</td><td>${renderStatus(order.status)}</td><td>${currency(order.estimatedTotal)} <small>(estimate)</small></td><td>${renderJobControls(order)}</td></tr>`).join("");
         $("#activity-empty").style.display = orders.length ? "none" : "block";
         addNativeTooltips($("#activity-rows"));
       }
       function renderJobs() {
-        $("#jobs-list").innerHTML = state.orders.length ? state.orders.map(renderOrderRow).join("") : '<div class="empty-state">Submitted jobs will appear here.</div>';
+        $("#jobs-list").innerHTML = state.orders.length ? state.orders.map(renderJobRow).join("") : '<div class="empty-state">Submitted jobs will appear here.</div>';
+        addNativeTooltips($("#jobs-list"));
+      }
+      function getOrderPricingMode(order) {
+        return SimtechCore.getPricingMode(order.serviceId, order.pricingMode || serviceById(order.serviceId)?.pricingMode);
+      }
+      function renderOrderEditor(order) {
+        const pricingMode = getOrderPricingMode(order);
+        const service = serviceById(order.serviceId) || { id: order.serviceId, name: order.serviceName, pricingMode, batchSize: order.batchSize || 50 };
+        const quantityLabel = quantityLabelFor(service);
+        const trackingCode = escapeHtml(order.trackingCode);
+        const field = (label, key, value, min, step, max = "") => `<div class="field"><label>${label}</label><input type="number" min="${min}" ${max ? `max="${max}"` : ""} step="${step}" value="${escapeHtml(value)}" data-order-id="${trackingCode}" data-order-field="${key}" aria-label="${label} for ${trackingCode}"></div>`;
+        return `<div class="order-editor" data-order-editor="${trackingCode}">
+          ${field(quantityLabel, "quantity", order.quantity, "1", "1", "1000")}
+          ${pricingMode === "area" ? `${field("Width (ft)", "width", order.width || 1, "0.01", "0.01")}${field("Height (ft)", "height", order.height || 1, "0.01", "0.01")}` : ""}
+          ${field("Unit price (₦)", "unitPrice", order.unitPrice, "0", "100")}
+          ${field("Total Amount (₦)", "total", order.estimatedTotal, "0", "100")}
+        </div>`;
+      }
+      function renderAdminServices() {
+        const categoryOptions = (selected) => SERVICE_CATEGORIES.map((category) => `<option value="${escapeHtml(category)}" ${category === selected ? "selected" : ""}>${escapeHtml(category)}</option>`).join("");
+        const modeOptions = (selected) => [
+          ["quantity", "Standard per item/page"],
+          ["area", "Area: Width × Height × Qty"],
+          ["batch", "Batch: 50/100 pcs"]
+        ].map(([value, label]) => `<option value="${value}" ${value === selected ? "selected" : ""}>${label}</option>`).join("");
+        $("#admin-services-rows").innerHTML = activeServices.map((service) => {
+          const mode = getServicePricingMode(service);
+          const editorMode = mode === "area" || mode === "batch" ? mode : "quantity";
+          return `<tr data-service-id="${escapeHtml(service.id)}">
+            <td><input data-service-id="${escapeHtml(service.id)}" data-service-field="name" aria-label="Service name for ${escapeHtml(service.name)}" value="${escapeHtml(service.name)}" maxlength="80"></td>
+            <td><select data-service-id="${escapeHtml(service.id)}" data-service-field="category" aria-label="Category for ${escapeHtml(service.name)}">${categoryOptions(service.category)}</select></td>
+            <td><select data-service-id="${escapeHtml(service.id)}" data-service-field="pricingMode" aria-label="Pricing type for ${escapeHtml(service.name)}">${modeOptions(editorMode)}</select></td>
+            <td><input class="admin-price-input" type="number" min="0" step="100" data-service-id="${escapeHtml(service.id)}" data-service-field="price" aria-label="Unit price for ${escapeHtml(service.name)}" value="${escapeHtml(service.price)}"></td>
+            <td><select data-service-id="${escapeHtml(service.id)}" data-service-field="batchSize" aria-label="Batch size for ${escapeHtml(service.name)}" ${editorMode === "batch" ? "" : "disabled"}><option value="50" ${Number(service.batchSize) === 50 ? "selected" : ""}>50 pcs</option><option value="100" ${Number(service.batchSize) === 100 ? "selected" : ""}>100 pcs</option></select></td>
+            <td><div class="admin-service-actions"><button class="btn btn-save" type="button" data-save-service="${escapeHtml(service.id)}" aria-label="Save changes for ${escapeHtml(service.name)}"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICON_PATHS.save}</svg>Save</button><button class="btn admin-delete-service" type="button" data-delete-service="${escapeHtml(service.id)}">Delete</button></div></td>
+          </tr>`;
+        }).join("") || '<tr><td colspan="6" class="empty-state">No services available.</td></tr>';
+        addNativeTooltips($("#admin-services-rows"));
+      }
+      function renderAdminOrders() {
+        const includeQuickActions = isAdminUnlocked();
+        $("#admin-orders-list").innerHTML = state.orders.length ? state.orders.map((order) => renderJobRow(order, includeQuickActions)).join("") : '<div class="empty-state">No customer orders saved on this device.</div>';
+        addNativeTooltips($("#admin-orders-list"));
+        renderAdminSummary();
+      }
+      function renderAdminSummary() {
+        $("#admin-total-requests").textContent = String(state.orders.length);
+        $("#admin-completed-count").textContent = String(state.orders.filter((order) => order.status === "Completed").length);
+        $("#admin-pending-count").textContent = String(state.orders.filter((order) => order.status === "Pending" || order.status === "Received" || order.status === "In Progress").length);
+      }
+      function renderAdmin() {
+        renderAdminServices();
+        renderAdminOrders();
+        addNativeTooltips($("#view-admin"));
+      }
+      function refreshCatalogViews(preferredServiceId, resetSelectedPrice = false, options = {}) {
+        const serviceDrafts = options.preserveDrafts ? captureAdminServiceDrafts() : [];
+        const orderDrafts = options.preserveDrafts ? captureOrderDrafts() : new Map();
+        const priorServiceId = $("#calc-service").value;
+        const priorPrice = $("#calc-price").value;
+        $("#calc-service").innerHTML = activeServices.map((service) => `<option value="${escapeHtml(service.id)}">${escapeHtml(service.name)}</option>`).join("");
+        const selectedService = serviceById(preferredServiceId || priorServiceId) || activeServices[0];
+        if (selectedService) {
+          $("#calc-service").value = selectedService.id;
+          selectCalculatorService();
+          if (!resetSelectedPrice && selectedService.id === priorServiceId) {
+            $("#calc-price").value = priorPrice;
+            updateEstimate();
+          }
+        }
+        renderShortcuts();
+        renderServices($("#service-search").value);
+        renderHome();
+        renderActivity();
+        renderJobs();
+        renderAdminServices();
+        restoreAdminServiceDrafts(serviceDrafts);
+        renderAdminOrders();
+        restoreOrderDrafts(orderDrafts);
+      }
+      function createServiceId(name) {
+        const base = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "service";
+        let candidate = base;
+        let suffix = 2;
+        while (serviceById(candidate)) candidate = `${base}-${suffix++}`;
+        return candidate;
+      }
+      function getServiceEditorMode(service) {
+        const mode = getServicePricingMode(service);
+        return mode === "area" || mode === "batch" ? mode : "quantity";
+      }
+      function readAdminServiceDraft(row) {
+        const value = (field) => row.querySelector(`[data-service-field="${field}"]`).value;
+        return {
+          name: value("name").trim(),
+          category: value("category"),
+          pricingMode: value("pricingMode"),
+          priceText: value("price"),
+          price: Number(value("price")),
+          batchSize: Number(value("batchSize"))
+        };
+      }
+      function updateAdminServiceDirtyState(row) {
+        const service = serviceById(row.dataset.serviceId);
+        if (!service) return;
+        const draft = readAdminServiceDraft(row);
+        const batchSize = row.querySelector('[data-service-field="batchSize"]');
+        batchSize.disabled = draft.pricingMode !== "batch";
+        const dirty = draft.name !== service.name || draft.category !== service.category ||
+          draft.pricingMode !== getServiceEditorMode(service) || draft.price !== Number(service.price) ||
+          draft.batchSize !== Number(service.batchSize);
+        row.classList.toggle("is-dirty", dirty);
+      }
+      function validateAdminServiceDraft(row) {
+        const service = serviceById(row.dataset.serviceId);
+        const draft = readAdminServiceDraft(row);
+        if (!service) return { error: "This service is no longer available.", field: "name" };
+        if (!draft.name || activeServices.some((item) => item.id !== service.id && item.name.toLowerCase() === draft.name.toLowerCase())) {
+          return { error: "Enter a unique service name.", field: "name" };
+        }
+        if (!SERVICE_CATEGORIES.includes(draft.category) ||
+            !["quantity", "area", "batch"].includes(draft.pricingMode) ||
+            !draft.priceText.trim() || !Number.isFinite(draft.price) || draft.price < 0 || draft.price > 100000000 ||
+            ![50, 100].includes(draft.batchSize) ||
+            (draft.pricingMode === "batch" && ![50, 100].includes(draft.batchSize))) {
+          return { error: "Check the service details and try again.", field: "price" };
+        }
+        return { service, draft };
+      }
+      function applyAdminServiceDraft({ service, draft }) {
+        const previousPrice = Number(service.price);
+        const changes = {
+          name: draft.name !== service.name,
+          category: draft.category !== service.category,
+          pricingMode: draft.pricingMode !== getServiceEditorMode(service),
+          price: draft.price !== previousPrice,
+          batchSize: draft.batchSize !== Number(service.batchSize)
+        };
+        if (changes.name) service.name = draft.name;
+        if (changes.category) service.category = draft.category;
+        if (changes.pricingMode) service.pricingMode = draft.pricingMode;
+        if (changes.price) {
+          service.price = draft.price;
+          if (savedState.quickEstimate?.serviceId === service.id) savedState.quickEstimate.unitPrice = String(draft.price);
+        }
+        if (changes.batchSize) service.batchSize = draft.batchSize;
+        return { changed: Object.values(changes).some(Boolean), priceChanged: changes.price };
+      }
+      function saveAdminServiceRow(row) {
+        if (!row?.classList.contains("is-dirty")) return;
+        const result = validateAdminServiceDraft(row);
+        if (result.error) {
+          showToast(result.error, "error");
+          row.querySelector(`[data-service-field="${result.field}"]`)?.focus();
+          return;
+        }
+        const serviceId = result.service.id;
+        const update = applyAdminServiceDraft(result);
+        if (!update.changed) {
+          row.classList.remove("is-dirty");
+          return;
+        }
+        row.classList.remove("is-dirty");
+        const saved = persist();
+        refreshCatalogViews(undefined, update.priceChanged && $("#calc-service").value === serviceId, { preserveDrafts: true });
+        if (saved) showToast(update.priceChanged ? "Price updated." : "Service changes saved.");
+      }
+      function saveAllAdminServices() {
+        const rows = $$("#admin-services-rows tr[data-service-id].is-dirty");
+        if (!rows.length) {
+          showToast("No unsaved service changes.");
+          return;
+        }
+        const updates = [];
+        for (const row of rows) {
+          const result = validateAdminServiceDraft(row);
+          if (result.error) {
+            showToast(result.error, "error");
+            row.querySelector(`[data-service-field="${result.field}"]`)?.focus();
+            return;
+          }
+          updates.push(result);
+        }
+        const selectedServiceId = $("#calc-service").value;
+        let priceChanged = false;
+        let selectedPriceChanged = false;
+        updates.forEach((result) => {
+          const update = applyAdminServiceDraft(result);
+          priceChanged = priceChanged || update.priceChanged;
+          selectedPriceChanged = selectedPriceChanged || (update.priceChanged && result.service.id === selectedServiceId);
+        });
+        rows.forEach((row) => row.classList.remove("is-dirty"));
+        const saved = persist();
+        refreshCatalogViews(undefined, selectedPriceChanged, { preserveDrafts: true });
+        if (saved) showToast(priceChanged ? "Price updated." : "All service changes saved.");
+      }
+      function captureAdminServiceDrafts() {
+        return $$("#admin-services-rows tr[data-service-id].is-dirty").map((row) => ({
+          id: row.dataset.serviceId,
+          fields: Object.fromEntries($$("[data-service-field]", row).map((field) => [field.dataset.serviceField, field.value]))
+        }));
+      }
+      function restoreAdminServiceDrafts(drafts) {
+        drafts.forEach(({ id, fields }) => {
+          const row = $$("#admin-services-rows tr[data-service-id]").find((item) => item.dataset.serviceId === id);
+          if (!row) return;
+          Object.entries(fields).forEach(([field, value]) => {
+            const input = row.querySelector(`[data-service-field="${field}"]`);
+            if (input) input.value = value;
+          });
+          updateAdminServiceDirtyState(row);
+        });
+      }
+      function addAdminService(form) {
+        const values = new FormData(form);
+        const name = String(values.get("name") || "").trim();
+        const category = String(values.get("category") || "");
+        const pricingMode = String(values.get("pricingMode") || "");
+        const priceText = String(values.get("price") ?? "").trim();
+        const price = Number(priceText);
+        const batchSize = Number(values.get("batchSize"));
+        if (!name || activeServices.some((service) => service.name.toLowerCase() === name.toLowerCase())) {
+          showToast("Enter a unique service name.", "error");
+          return;
+        }
+        if (!SERVICE_CATEGORIES.includes(category) || !["quantity", "area", "batch"].includes(pricingMode) ||
+            !priceText || !Number.isFinite(price) || price < 0 || price > 100000000 ||
+            (pricingMode === "batch" && ![50, 100].includes(batchSize))) {
+          showToast("Check the new service details and try again.", "error");
+          return;
+        }
+        const service = {
+          id: createServiceId(name), name, category, pricingMode, price,
+          icon: "sparkles", batchSize: pricingMode === "batch" ? batchSize : 50
+        };
+        activeServices.push(service);
+        form.reset();
+        $("#new-service-batch-field").hidden = true;
+        persist();
+        refreshCatalogViews(service.id, true, { preserveDrafts: true });
+        showToast("Service added.");
+      }
+      function deleteAdminService(serviceId) {
+        if (activeServices.length <= 1) {
+          showToast("At least one service must remain available.", "error");
+          return;
+        }
+        const service = serviceById(serviceId);
+        if (!service) return;
+        requestConfirmation({
+          title: "Delete service?",
+          message: `Delete "${service.name}" from the service catalogue? Existing orders will remain saved.`,
+          confirmLabel: "Delete",
+          action: () => {
+            if (!serviceById(serviceId) || activeServices.length <= 1) return;
+            const currentServiceId = $("#calc-service").value;
+            activeServices = activeServices.filter((item) => item.id !== serviceId);
+            if (savedState.quickEstimate?.serviceId === serviceId) delete savedState.quickEstimate;
+            persist();
+            refreshCatalogViews(currentServiceId === serviceId ? activeServices[0].id : currentServiceId, currentServiceId === serviceId, { preserveDrafts: true });
+            showToast("Service deleted.");
+          }
+        });
+      }
+      function resetDefaultPrices() {
+        requestConfirmation({
+          title: "Reset default prices?",
+          message: "Restore the original prices for built-in services? Custom services and other catalogue edits will remain.",
+          confirmLabel: "Reset prices",
+          action: () => {
+            const defaultPrices = new Map(DEFAULT_SERVICES.map((service) => [service.id, service.price]));
+            activeServices = activeServices.map((service) => defaultPrices.has(service.id)
+              ? { ...service, price: defaultPrices.get(service.id) }
+              : service);
+            if (savedState.quickEstimate && defaultPrices.has(savedState.quickEstimate.serviceId)) {
+              savedState.quickEstimate.unitPrice = String(defaultPrices.get(savedState.quickEstimate.serviceId));
+            }
+            persist();
+            refreshCatalogViews($("#calc-service").value, true, { preserveDrafts: true });
+            showToast("Default prices restored.");
+          }
+        });
+      }
+      function updateOrderDraftState(row) {
+        const order = state.orders.find((item) => item.trackingCode === row.dataset.orderRow);
+        if (!order) return;
+        const status = row.querySelector("[data-order-status]")?.value || order.status;
+        let dirty = status !== order.status;
+        $$("[data-order-field]", row).forEach((input) => {
+          const field = input.dataset.orderField;
+          const original = field === "total" ? order.estimatedTotal :
+            field === "width" || field === "height" ? (order[field] || 1) : order[field];
+          dirty = dirty || input.value.trim() === "" || Number(input.value) !== Number(original);
+        });
+        row.classList.toggle("is-dirty", dirty);
+      }
+      function updateOrderDraft(input) {
+        const row = input.closest("[data-order-row]");
+        const order = row && state.orders.find((item) => item.trackingCode === row.dataset.orderRow);
+        const editor = row?.querySelector("[data-order-editor]");
+        if (!row || !order) return;
+        if (editor && input.dataset.orderField !== "total") {
+          const draft = Object.fromEntries($$("[data-order-field]", editor).map((field) => [field.dataset.orderField, field.value.trim()]));
+          const quantity = Number(draft.quantity);
+          const unitPrice = Number(draft.unitPrice);
+          const width = Number(draft.width || order.width || 1);
+          const height = Number(draft.height || order.height || 1);
+          const valid = draft.quantity && Number.isInteger(quantity) && quantity >= 1 && quantity <= 1000 &&
+            draft.unitPrice && Number.isFinite(unitPrice) && unitPrice >= 0 && unitPrice <= 100000000 &&
+            (!("width" in draft) || (Number.isFinite(width) && width > 0 && Number.isFinite(height) && height > 0));
+          if (valid) {
+            const total = SimtechCore.calculateOrderTotal({
+              ...order, ...draft, quantity, unitPrice, width, height,
+              pricingMode: getOrderPricingMode(order)
+            });
+            const totalInput = editor.querySelector('[data-order-field="total"]');
+            if (totalInput) totalInput.value = String(total);
+          }
+        }
+        updateOrderDraftState(row);
+      }
+      function validateOrderDraft(row) {
+        const order = state.orders.find((item) => item.trackingCode === row.dataset.orderRow);
+        if (!order) return { error: "This order is no longer available." };
+        const status = row.querySelector("[data-order-status]")?.value || order.status;
+        if (status !== order.status && !JOB_MANAGEMENT_STATUSES.includes(status)) {
+          return { error: "Choose a valid order status.", field: null };
+        }
+        const values = {};
+        for (const input of $$("[data-order-field]", row)) {
+          const field = input.dataset.orderField;
+          const raw = input.value.trim();
+          const value = Number(raw);
+          const valid = raw !== "" && Number.isFinite(value) &&
+            (field === "quantity" ? Number.isInteger(value) && value >= 1 && value <= 1000 :
+              field === "width" || field === "height" ? value > 0 :
+                field === "unitPrice" ? value >= 0 && value <= 100000000 : field === "total" ? value >= 0 : false);
+          if (!valid) return { error: "Enter a valid quantity, dimension, price, or total.", field };
+          values[field] = value;
+        }
+        return { order, status, values };
+      }
+      function saveOrderChanges(row) {
+        if (!row?.classList.contains("is-dirty")) return;
+        const result = validateOrderDraft(row);
+        if (result.error) {
+          showToast(result.error, "error");
+          if (result.field) row.querySelector(`[data-order-field="${result.field}"]`)?.focus();
+          else row.querySelector("[data-order-status]")?.focus();
+          return;
+        }
+        const { order, status, values } = result;
+        order.status = status;
+        if ("quantity" in values) order.quantity = values.quantity;
+        if ("width" in values) order.width = values.width;
+        if ("height" in values) order.height = values.height;
+        if ("unitPrice" in values) order.unitPrice = values.unitPrice;
+        if ("total" in values) order.estimatedTotal = values.total;
+        row.classList.remove("is-dirty");
+        const saved = persist();
+        refreshOrderViews(true, order.trackingCode);
+        if (saved) showToast("Order changes saved.");
+      }
+      function setOrderStatus(trackingCode, status) {
+        if (!isAdminUnlocked() || !["Pending", "Completed"].includes(status)) return;
+        const order = state.orders.find((item) => item.trackingCode === trackingCode);
+        if (!order) {
+          showToast("This order is no longer available.", "error");
+          return;
+        }
+        if (order.status === status) return;
+        order.status = status;
+        $$("[data-order-row]").filter((row) => row.dataset.orderRow === trackingCode).forEach((row) => {
+          const statusSelect = row.querySelector("[data-order-status]");
+          if (statusSelect) statusSelect.value = status;
+          updateOrderDraftState(row);
+        });
+        const saved = persist();
+        refreshOrderViews(true);
+        if (saved) showToast(`Order ${trackingCode} marked ${status}.`);
+      }
+      function captureOrderDrafts(excludedTrackingCode = "") {
+        const drafts = new Map();
+        $$("[data-order-row].is-dirty").forEach((row) => {
+          const id = row.dataset.orderRow;
+          if (!id || id === excludedTrackingCode) return;
+          drafts.set(id, {
+            status: row.querySelector("[data-order-status]")?.value || "",
+            fields: Object.fromEntries($$("[data-order-field]", row).map((field) => [field.dataset.orderField, field.value]))
+          });
+        });
+        return drafts;
+      }
+      function restoreOrderDrafts(drafts) {
+        drafts.forEach((draft, id) => {
+          $$("[data-order-row]").filter((row) => row.dataset.orderRow === id).forEach((row) => {
+            const status = row.querySelector("[data-order-status]");
+            if (status && draft.status) status.value = draft.status;
+            Object.entries(draft.fields).forEach(([field, value]) => {
+              const input = row.querySelector(`[data-order-field="${field}"]`);
+              if (input) input.value = value;
+            });
+            updateOrderDraftState(row);
+          });
+        });
+      }
+      function refreshOrderViews(preservePendingDrafts = false, excludedTrackingCode = "") {
+        const drafts = preservePendingDrafts ? captureOrderDrafts(excludedTrackingCode) : new Map();
+        renderHome();
+        renderActivity();
+        renderJobs();
+        renderAdminOrders();
+        restoreOrderDrafts(drafts);
+        if ($("#tracking-search").value.trim()) showTracking($("#tracking-search").value);
+      }
+      function deleteOrder(trackingCode) {
+        const orderIndex = state.orders.findIndex((item) => item.trackingCode === trackingCode);
+        if (orderIndex < 0) return;
+        state.orders.splice(orderIndex, 1);
+        persist();
+        refreshOrderViews(true, trackingCode);
+        showToast(`Order ${trackingCode} deleted.`);
+      }
+      function clearAllTestOrders() {
+        if (!state.orders.length) return;
+        requestConfirmation({
+          title: "Clear all submitted orders?",
+          message: "This removes every submitted order saved in this browser and cannot be undone.",
+          confirmLabel: "Clear all orders",
+          action: () => {
+            if (!state.orders.length) return;
+            state.orders.splice(0, state.orders.length);
+            persist();
+            refreshOrderViews();
+            showToast("All submitted orders were cleared.");
+          }
+        });
+      }
+      function updateOrderEstimate(form) {
+        const values = new FormData(form);
+        const service = serviceById(form.dataset.serviceId);
+        const total = SimtechCore.calculateOrderTotal({
+          serviceId: form.dataset.serviceId,
+          pricingMode: service?.pricingMode,
+          quantity: values.get("quantity"),
+          unitPrice: values.get("unitPrice"),
+          width: values.get("width"),
+          height: values.get("height")
+        });
+        $("#order-estimate").textContent = `Estimated total: ${currency(total)}${service?.price === 0 ? " · Custom quote" : ""}`;
       }
       function identityFieldMarkup(method) {
         if (method === "nin") return '<div class="field"><label for="identity-nin">NIN No. (11 digits)</label><input id="identity-nin" name="identityNin" inputmode="numeric" autocomplete="off" maxlength="11" pattern="[0-9]{11}" required></div>';
@@ -693,23 +1620,36 @@
       function openOrder(serviceId, preset = {}) {
         const service = serviceById(serviceId);
         if (!service) return;
+        const unitPrice = service.price ?? 0;
+        const pricingMode = getServicePricingMode(service);
+        const isAreaBased = pricingMode === "area";
+        const quantityLabel = quantityLabelFor(service);
         const isIdentity = service.category === "Identity & Verification";
         const isNinSlip = service.id === "nin-slip";
+        const estimate = SimtechCore.calculateOrderTotal({
+          serviceId: service.id,
+          pricingMode,
+          quantity: preset.quantity ?? 1,
+          unitPrice,
+          width: preset.width ?? 1,
+          height: preset.height ?? 1
+        });
         const dialog = $("#order-dialog");
         $("#order-dialog-content").innerHTML = `<form id="order-form" data-service-id="${escapeHtml(service.id)}" novalidate>
-          <div class="dialog-head"><div><h2 id="order-dialog-title">Submit a service request</h2><p>${escapeHtml(service.name)} · estimate ${currency(preset.unitPrice ?? service.price)}</p></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">${iconMarkup("close", "close-icon")}</button></div>
+          <div class="dialog-head"><div><h2 id="order-dialog-title">Submit a service request</h2><p>${escapeHtml(service.name)} · estimate ${currency(estimate)}</p></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">${iconMarkup("close", "close-icon")}</button></div>
           <div class="form-grid">
             <div class="field"><label for="customer-name">Full name</label><input id="customer-name" name="customerName" autocomplete="name" required></div>
             <div class="field"><label for="customer-phone">Phone number</label><input id="customer-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
-            <div class="field span-2"><label for="customer-email">Email (optional)</label><input id="customer-email" name="email" type="email" autocomplete="email"></div>
-            <div class="field"><label for="order-quantity">Quantity</label><input id="order-quantity" name="quantity" type="number" min="1" max="1000" step="1" value="${escapeHtml(preset.quantity ?? 1)}" required></div>
-            <div class="field"><label for="order-price">Unit price (₦)</label><input id="order-price" name="unitPrice" type="number" min="0" step="0.01" value="${escapeHtml(preset.unitPrice ?? service.price)}" required><p class="field-help">Estimate only; final price is confirmed by support.</p></div>
+            <div class="field"><label for="order-quantity">${escapeHtml(quantityLabel)}</label><input id="order-quantity" name="quantity" type="number" min="1" max="1000" step="1" value="${escapeHtml(preset.quantity ?? 1)}" required></div>
+            ${isAreaBased ? `<div class="field"><label for="order-width">Width (ft)</label><input id="order-width" name="width" type="number" min="0.01" step="0.01" value="${escapeHtml(preset.width ?? 1)}" required></div><div class="field"><label for="order-height">Height (ft)</label><input id="order-height" name="height" type="number" min="0.01" step="0.01" value="${escapeHtml(preset.height ?? 1)}" required></div>` : ""}
+            <div class="field"><label for="order-price">Unit price (₦)</label><input class="price-readonly" id="order-price" name="unitPrice" type="number" min="0" step="100" value="${escapeHtml(unitPrice)}" readonly tabindex="-1" aria-readonly="true" required><p class="field-help">Estimate only; final price is confirmed by support.</p></div>
             ${isNinSlip ? `<div class="field span-2"><label for="slip-type">Slip type</label><select id="slip-type" name="slipType" required><option value="">Choose a slip type</option><option>Long Slip</option><option>Improved Slip</option><option>Premium Slip</option><option>Basic Slip</option></select></div>` : ""}
             ${isIdentity ? `<div class="field span-2"><label for="identity-method">Identity verification method</label><select id="identity-method" name="identityMethod" required><option value="">Choose one</option><option value="nin">NIN No.</option><option value="tel">TEL No. / NIN-linked phone</option><option value="info">Personal Info (Assisted Validation)</option></select></div><div class="identity-box span-2" id="identity-box" hidden><div class="identity-fields" id="identity-fields"></div><p class="field-help">Only active fields are checked. Sensitive values are masked and never saved in browser storage.</p></div>` : ""}
             <div class="field"><label for="delivery">Delivery preference</label><select id="delivery" name="delivery"><option>Digital / online</option><option>Discuss with support</option></select></div>
             <div class="field"><label for="order-instructions">Instructions (optional)</label><textarea id="order-instructions" name="instructions" maxlength="1000" placeholder="Share relevant details for your request"></textarea></div>
+            <div class="detail-tile span-2" id="order-estimate">Estimated total: ${currency(estimate)}${service.price === 0 ? " · Custom quote" : ""}</div>
           </div>
-          ${isIdentity ? '<p class="notice">Identity information is highly sensitive. Do not submit it in this demo until a secure backend workflow is enabled. This demo validates and masks the chosen fields and does not send them to SIMTEK HUB.</p>' : ""}
+          ${isIdentity ? '<p class="notice">Identity information is sensitive. It is validated in this browser, and only masked details are stored locally. Do not submit real identity details until secure backend processing is enabled.</p>' : ""}
           <p class="form-error" id="order-error" role="alert"></p>
           <div class="dialog-actions"><button class="btn btn-outline" type="button" data-close-dialog>Cancel</button><button class="btn btn-primary" type="submit">Submit request</button></div>
         </form>`;
@@ -727,15 +1667,49 @@
         if (method === "info") identityData = { fullName: values.get("identityName"), dateOfBirth: values.get("identityDob"), state: values.get("identityState") };
         return {
           serviceId: service.id, serviceName: service.name, category: service.category,
-          customerName: values.get("customerName"), phone: values.get("phone"), email: values.get("email"),
+          pricingMode: service.pricingMode,
+          customerName: values.get("customerName"), phone: values.get("phone"),
           quantity: Number(values.get("quantity")), unitPrice: Number(values.get("unitPrice")),
+          width: values.get("width") === null ? undefined : Number(values.get("width")),
+          height: values.get("height") === null ? undefined : Number(values.get("height")),
           delivery: values.get("delivery"), instructions: values.get("instructions"), slipType: values.get("slipType") || "",
           identityMethod: method, identityData
         };
       }
-      function showConfirmation(order) {
-        const shareText = encodeURIComponent(`Hello SIMTEK HUB, I submitted ${order.serviceName}${order.slipType ? ` (${order.slipType})` : ""}. My tracking code is ${order.trackingCode}.`);
-        $("#order-dialog-content").innerHTML = `<div class="confirmation"><div class="confirmation-mark">${iconMarkup("check", "confirmation-icon")}</div><h2>Request received</h2><p>Your request is submitted, not yet confirmed as paid. Keep this tracking code for updates.</p><div class="tracking-code">${escapeHtml(order.trackingCode)}</div><p>Service: <strong>${escapeHtml(getOrderDisplayName(order))}</strong><br>Estimated total: <strong>${currency(order.estimatedTotal)}</strong><br>Status: ${escapeHtml(order.status)} · Payment: ${escapeHtml(order.paymentStatus)}</p><p>Identity fields are masked in this device's demo record. Contact support for a secure assisted workflow.</p><div class="confirmation-actions"><a class="btn btn-primary" href="https://wa.me/2349038868629?text=${shareText}" target="_blank" rel="noopener noreferrer">WhatsApp support ${iconMarkup("external", "action-icon")}</a><a class="btn btn-outline" href="mailto:simgraffix@gmail.com?subject=Order%20${encodeURIComponent(order.trackingCode)}">Email support ${iconMarkup("external", "action-icon")}</a><button type="button" class="btn btn-soft" data-finish-order>Done</button></div></div>`;
+      function buildWhatsAppOrderMessage(input, order) {
+        const service = serviceById(input.serviceId);
+        const countDetails = getOrderPricingMode(order) === "area"
+          ? `Quantity: ${input.quantity}\nDimensions: ${Number(input.width)} ft × ${Number(input.height)} ft`
+          : `${quantityLabelFor(service)}: ${input.quantity}`;
+        return [
+          "New SIMTEK HUB service request",
+          `Tracking ID: ${order.trackingCode}`,
+          `Service: ${input.serviceName}${input.slipType ? ` (${input.slipType})` : ""}`,
+          countDetails,
+          `Estimated Total: ${currency(order.estimatedTotal)}`,
+          `Customer Name: ${String(input.customerName).trim()}`,
+          `Phone: ${String(input.phone).trim()}`,
+          `Delivery Preference: ${input.delivery}`,
+          `Instructions: ${String(input.instructions || "").trim() || "None"}`
+        ].join("\n");
+      }
+      function openWhatsAppOrderMessage(message) {
+        const url = `https://wa.me/2349038868629?text=${encodeURIComponent(message)}`;
+        try {
+          const whatsappTab = window.open(url, "_blank");
+          if (!whatsappTab) {
+            showToast("Your request was saved, but WhatsApp could not be opened. Use the support link to send it.", "error");
+            return;
+          }
+          whatsappTab.opener = null;
+        } catch (error) {
+          console.error("Could not open the WhatsApp order message.", error);
+          showToast("Your request was saved, but WhatsApp could not be opened. Use the support link to send it.", "error");
+        }
+      }
+      function showConfirmation(order, whatsappMessage) {
+        const shareText = encodeURIComponent(whatsappMessage);
+        $("#order-dialog-content").innerHTML = `<div class="confirmation"><div class="confirmation-mark">${iconMarkup("check", "confirmation-icon")}</div><h2>Request received</h2><p>Your request has been submitted. Keep this tracking code for updates.</p><div class="tracking-code">${escapeHtml(order.trackingCode)}</div><p>Service: <strong>${escapeHtml(getOrderDisplayName(order))}</strong><br>Estimated total: <strong>${currency(order.estimatedTotal)}</strong><br>Status: ${escapeHtml(order.status)}</p><p>Identity details are masked in the locally stored record. Contact support for a secure assisted workflow.</p><div class="confirmation-actions"><a class="btn btn-primary" href="https://wa.me/2349038868629?text=${shareText}" target="_blank" rel="noopener noreferrer">WhatsApp support ${iconMarkup("external", "action-icon")}</a><a class="btn btn-outline" href="mailto:simgraffix@gmail.com?subject=Order%20${encodeURIComponent(order.trackingCode)}">Email support ${iconMarkup("external", "action-icon")}</a><button type="button" class="btn btn-soft" data-finish-order>Done</button></div></div>`;
         addNativeTooltips($("#order-dialog-content"));
       }
       function submitOrder(form) {
@@ -754,25 +1728,84 @@
         do { order = SimtechCore.createOrderRecord(input); } while (usedCodes.has(order.trackingCode));
         state.orders.unshift(order);
         persist();
+        renderAdminSummary();
+        const whatsappMessage = buildWhatsAppOrderMessage(input, order);
+        openWhatsAppOrderMessage(whatsappMessage);
         renderHome();
-        showConfirmation(order);
+        showConfirmation(order, whatsappMessage);
       }
       function updateEstimate() {
         const quantity = Number($("#calc-quantity").value) || 0;
         const price = Number($("#calc-price").value) || 0;
-        $("#calc-total").textContent = `Estimate: ${currency(quantity * price)}`;
+        const service = serviceById($("#calc-service").value);
+        const customQuote = service && service.price === 0;
+        const total = SimtechCore.calculateOrderTotal({
+          serviceId: service?.id,
+          pricingMode: service?.pricingMode,
+          quantity,
+          unitPrice: price,
+          width: $("#calc-width").value,
+          height: $("#calc-height").value
+        });
+        $("#calc-total").textContent = `Estimate: ${currency(total)}${customQuote ? " · Custom quote" : ""}`;
+      }
+      function saveQuickEstimate() {
+        const service = serviceById($("#calc-service").value);
+        const draft = {
+          serviceId: service.id,
+          quantity: $("#calc-quantity").value,
+          unitPrice: $("#calc-price").value
+        };
+        if (getServicePricingMode(service) === "area") {
+          draft.width = $("#calc-width").value;
+          draft.height = $("#calc-height").value;
+        }
+        savedState.quickEstimate = draft;
+        persist();
       }
 
       load();
       renderSidebarToggle();
       document.documentElement.dataset.theme = state.theme;
       renderThemeToggle();
-      $("#calc-service").innerHTML = SERVICES.map((service) => `<option value="${service.id}">${escapeHtml(service.name)}</option>`).join("");
+      $("#calc-service").innerHTML = activeServices.map((service) => `<option value="${escapeHtml(service.id)}">${escapeHtml(service.name)}</option>`).join("");
       $("#activity-status").insertAdjacentHTML("beforeend", STATUSES.map((status) => `<option>${escapeHtml(status)}</option>`).join(""));
       renderHome();
       renderShortcuts();
       renderServices();
-      updateEstimate();
+      function selectCalculatorService() {
+        const service = serviceById($("#calc-service").value);
+        if (!service) throw new Error(`Unknown calculator service: ${$("#calc-service").value}`);
+        const pricingMode = getServicePricingMode(service);
+        const isAreaBased = pricingMode === "area";
+        $("#calculator-form").classList.toggle("area-based", isAreaBased);
+        $("#calc-width-field").hidden = !isAreaBased;
+        $("#calc-height-field").hidden = !isAreaBased;
+        $("#calc-width").required = isAreaBased;
+        $("#calc-height").required = isAreaBased;
+        $("#calc-quantity-label").textContent = quantityLabelFor(service);
+        $("#calc-quantity").setAttribute("aria-label", $("#calc-quantity-label").textContent);
+        $("#calc-quantity").title = $("#calc-quantity-label").textContent;
+        $("#calc-price").value = String(service.price);
+        updateEstimate();
+      }
+      selectCalculatorService();
+      const savedEstimate = savedState.quickEstimate;
+      if (savedEstimate && serviceById(savedEstimate.serviceId)) {
+        const savedQuantity = Number(savedEstimate.quantity);
+        if (Number.isInteger(savedQuantity) && savedQuantity >= 1 && savedQuantity <= 1000) {
+          $("#calc-service").value = savedEstimate.serviceId;
+          selectCalculatorService();
+          $("#calc-quantity").value = String(savedQuantity);
+          if (getServicePricingMode(serviceById(savedEstimate.serviceId)) === "area") {
+            const savedWidth = Number(savedEstimate.width);
+            const savedHeight = Number(savedEstimate.height);
+            if (Number.isFinite(savedWidth) && savedWidth > 0) $("#calc-width").value = String(savedWidth);
+            if (Number.isFinite(savedHeight) && savedHeight > 0) $("#calc-height").value = String(savedHeight);
+          }
+          updateEstimate();
+        }
+      }
       addNativeTooltips();
 
       document.addEventListener("click", (event) => {
@@ -781,6 +1814,39 @@
         const orderButton = event.target.closest("[data-order-service]");
         const closeButton = event.target.closest("[data-close-dialog]");
         const trackButton = event.target.closest("[data-track]");
+        const deleteButton = event.target.closest("[data-delete-order]");
+        const quickStatusButton = event.target.closest("[data-set-order-status]");
+        const deleteServiceButton = event.target.closest("[data-delete-service]");
+        const saveServiceButton = event.target.closest("[data-save-service]");
+        const saveOrderButton = event.target.closest("[data-save-order]");
+        if (event.target.closest("[data-lock-admin]")) {
+          if (!writeAdminSession(false)) return;
+          state.adminUnlocked = false;
+          renderJobs();
+          renderAdminOrders();
+          setView("home");
+          return;
+        }
+        if (event.target.closest("[data-reset-prices]")) { resetDefaultPrices(); return; }
+        if (event.target.closest("[data-save-all-services]")) { saveAllAdminServices(); return; }
+        if (saveServiceButton) { saveAdminServiceRow(saveServiceButton.closest("tr")); return; }
+        if (saveOrderButton) { saveOrderChanges(saveOrderButton.closest("[data-order-row]")); return; }
+        if (quickStatusButton) {
+          setOrderStatus(quickStatusButton.dataset.orderCode, quickStatusButton.dataset.setOrderStatus);
+          return;
+        }
+        if (deleteServiceButton) { deleteAdminService(deleteServiceButton.dataset.deleteService); return; }
+        if (deleteButton) {
+          const trackingCode = deleteButton.dataset.deleteOrder;
+          requestConfirmation({
+            title: "Delete this order?",
+            message: `Delete order ${trackingCode}? This cannot be undone.`,
+            confirmLabel: "Delete order",
+            action: () => deleteOrder(trackingCode)
+          });
+          return;
+        }
+        if (event.target.closest("[data-clear-orders]")) { clearAllTestOrders(); return; }
         if (viewButton) { setView(viewButton.dataset.view); return; }
         if (viewLink) { event.preventDefault(); setView(viewLink.dataset.viewLink); return; }
         if (orderButton) { openOrder(orderButton.dataset.orderService); return; }
@@ -789,14 +1855,17 @@
         if (event.target.closest("[data-finish-order]")) { $("#order-dialog").close(); setView("activity"); }
       });
       document.addEventListener("input", (event) => {
-        if (["calc-quantity", "calc-price"].includes(event.target.id)) updateEstimate();
         if (event.target.id === "activity-search") renderActivity();
         if (event.target.id === "service-search") renderServices(event.target.value);
+        if (event.target.matches("[data-service-field]")) updateAdminServiceDirtyState(event.target.closest("tr"));
+        if (event.target.matches("[data-order-field]")) updateOrderDraft(event.target);
       });
       document.addEventListener("change", (event) => {
-        if (event.target.id === "calc-service") $("#calc-price").value = serviceById(event.target.value)?.price ?? 0;
-        if (event.target.id === "calc-service" || event.target.id === "calc-quantity" || event.target.id === "calc-price") updateEstimate();
         if (event.target.id === "activity-status") renderActivity();
+        if (event.target.matches("[data-order-status]")) updateOrderDraftState(event.target.closest("[data-order-row]"));
+        if (event.target.matches("[data-service-field]")) updateAdminServiceDirtyState(event.target.closest("tr"));
+        if (event.target.matches("[data-order-field]")) updateOrderDraft(event.target);
+        if (event.target.id === "new-service-mode") $("#new-service-batch-field").hidden = event.target.value !== "batch";
         if (event.target.id === "identity-method") {
           const box = $("#identity-box");
           box.hidden = !event.target.value;
@@ -804,6 +1873,10 @@
           addNativeTooltips($("#identity-fields"));
         }
       });
+      document.addEventListener("wheel", (event) => {
+        const input = event.target;
+        if (input instanceof HTMLInputElement && input.type === "number") input.blur();
+      }, { capture: true, passive: true });
       $("#theme-toggle").addEventListener("click", () => {
         state.theme = state.theme === "dark" ? "light" : "dark";
         document.documentElement.dataset.theme = state.theme;
@@ -815,35 +1888,99 @@
         renderSidebarToggle();
         persist();
       });
-      $("#balance-toggle").addEventListener("click", () => { state.balanceHidden = !state.balanceHidden; persist(); renderHome(); });
-      $("#add-funds").addEventListener("click", () => showToast("Payments are not configured. No funds have been added."));
-      $("#calc-service").addEventListener("change", updateEstimate);
+      ["change", "input"].forEach((eventName) => {
+        $("#calc-service").addEventListener(eventName, selectCalculatorService);
+        $("#calc-quantity").addEventListener(eventName, updateEstimate);
+        $("#calc-width").addEventListener(eventName, updateEstimate);
+        $("#calc-height").addEventListener(eventName, updateEstimate);
+      });
+      ["#calc-service", "#calc-quantity", "#calc-width", "#calc-height"].forEach((selector) => {
+        $(selector).addEventListener("change", saveQuickEstimate);
+      });
       $("#calculator-form").addEventListener("submit", (event) => {
         event.preventDefault();
         const quantity = Number($("#calc-quantity").value);
         const price = Number($("#calc-price").value);
+        const service = serviceById($("#calc-service").value);
+        const isAreaBased = getServicePricingMode(service) === "area";
+        const width = Number($("#calc-width").value);
+        const height = Number($("#calc-height").value);
         if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1000 || !Number.isFinite(price) || price < 0) {
-          showToast("Enter a valid quantity and unit price.");
+          showToast("Enter a valid quantity and unit price.", "error");
           return;
         }
-        const service = serviceById($("#calc-service").value);
-        openOrder(service.id, { quantity, unitPrice: price });
+        if (isAreaBased && (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0)) {
+          showToast("Enter a valid width and height in feet.", "error");
+          return;
+        }
+        saveQuickEstimate();
+        openOrder(service.id, { quantity, unitPrice: price, width, height });
         $("#order-form").dataset.serviceId = service.id;
+      });
+      $("#admin-add-service-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        addAdminService(event.target);
       });
       $("#service-search").addEventListener("input", (event) => renderServices(event.target.value));
       $("#activity-search").addEventListener("input", renderActivity);
       $("#activity-status").addEventListener("change", renderActivity);
+      $("#admin-pin-input").addEventListener("input", () => {
+        $("#admin-pin-error").hidden = true;
+        $("#admin-pin-input").removeAttribute("aria-invalid");
+      });
+      $("#admin-pin-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const input = $("#admin-pin-input");
+        if (input.value !== ADMIN_PIN) {
+          $("#admin-pin-error").hidden = false;
+          input.setAttribute("aria-invalid", "true");
+          input.value = "";
+          input.focus();
+          return;
+        }
+        if (!writeAdminSession(true)) return;
+        state.adminUnlocked = true;
+        $("#admin-pin-dialog").close();
+        setView("admin");
+      });
+      $("#admin-pin-dialog").addEventListener("click", (event) => {
+        if (event.target === $("#admin-pin-dialog") || event.target.closest("[data-cancel-admin]")) {
+          $("#admin-pin-dialog").close();
+        }
+      });
+      $("#confirmation-dialog").addEventListener("click", (event) => {
+        if (event.target === $("#confirmation-dialog") || event.target.closest("[data-confirm-cancel]")) {
+          closeConfirmation();
+          return;
+        }
+        if (event.target.closest("[data-confirm-action]")) closeConfirmation(true);
+      });
+      $("#confirmation-dialog").addEventListener("close", () => {
+        if ($("#confirmation-dialog").open) return;
+        pendingConfirmation = null;
+        if (confirmationTrigger?.isConnected) confirmationTrigger.focus();
+        confirmationTrigger = null;
+      });
       $("#order-dialog").addEventListener("click", (event) => { if (event.target === $("#order-dialog")) $("#order-dialog").close(); });
       $("#order-dialog").addEventListener("submit", (event) => {
         if (event.target.id !== "order-form") return;
         event.preventDefault();
         submitOrder(event.target);
       });
+      $("#order-dialog").addEventListener("input", (event) => {
+        if (event.target.matches("#order-quantity, #order-width, #order-height")) updateOrderEstimate($("#order-form"));
+      });
       $("#tracking-form").addEventListener("submit", (event) => { event.preventDefault(); showTracking($("#tracking-search").value); });
       function showTracking(code) {
         const normalized = String(code || "").trim().toUpperCase();
         const order = state.orders.find((item) => item.trackingCode === normalized);
-        $("#tracking-result").innerHTML = order ? `<div class="card page-panel"><div class="card-title-row"><div><small style="color:var(--muted)">TRACKING CODE</small><h3 style="margin-top:5px">${escapeHtml(order.trackingCode)}</h3></div>${renderStatus(order.status)}</div><div class="tracking-detail"><div class="detail-tile"><small>Service</small><strong>${escapeHtml(getOrderDisplayName(order))}</strong></div><div class="detail-tile"><small>Submitted</small><strong>${escapeHtml(formatDate(order.createdAt))}</strong></div><div class="detail-tile"><small>Estimated total</small><strong>${currency(order.estimatedTotal)} (estimate)</strong></div><div class="detail-tile"><small>Payment</small><strong>${escapeHtml(order.paymentStatus)}</strong></div></div></div>` : `<p class="page-intro">${normalized ? "No matching order was found on this device." : "Enter a tracking code to view a submitted request."}</p>`;
+        $("#tracking-result").innerHTML = order ? `<div class="card page-panel"><div class="card-title-row"><div><small style="color:var(--muted)">TRACKING CODE</small><h3 style="margin-top:5px">${escapeHtml(order.trackingCode)}</h3></div>${renderStatus(order.status)}</div><div class="tracking-detail"><div class="detail-tile"><small>Service</small><strong>${escapeHtml(getOrderDisplayName(order))}</strong></div><div class="detail-tile"><small>Submitted</small><strong>${escapeHtml(formatDate(order.createdAt))}</strong></div><div class="detail-tile"><small>Estimated total</small><strong>${currency(order.estimatedTotal)} (estimate)</strong></div></div></div>` : `<p class="page-intro">${normalized ? "No matching order was found on this device." : "Enter a tracking code to view a submitted request."}</p>`;
+      }
+      window.addEventListener("hashchange", restoreViewFromLocation);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", restoreViewFromLocation, { once: true });
+      } else {
+        restoreViewFromLocation();
       }
     })();
   </script>

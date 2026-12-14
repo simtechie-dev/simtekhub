@@ -153,3 +153,106 @@ test("catalogue excludes airtime and data top-ups and contains one combined exam
   const ids = [...catalogue.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(ids).size, ids.length);
 });
+
+test("dashboard navigation and interactive order flows remain present", () => {
+  for (const view of ["home", "services", "activity", "jobs", "menu", "admin"]) {
+    assert.match(html, new RegExp(`id="view-${view}"`));
+  }
+  assert.match(html, /id="calculator-form"/);
+  assert.match(html, /id="service-catalogue"/);
+  assert.match(html, /id="order-dialog"/);
+  assert.match(html, /id="tracking-form"/);
+  assert.match(html, /function submitOrder\(form\)/);
+  assert.match(html, /function showTracking\(code\)/);
+});
+
+test("header retains WhatsApp, hides the redundant page title, and omits the inert account icon", () => {
+  const topActions = html.match(/<div class="top-actions">([\s\S]*?)<\/div>/)?.[1] || "";
+  assert.match(topActions, /id="theme-toggle"/);
+  assert.match(topActions, /href="https:\/\/wa\.me\/2349038868629"[^>]*>[\s\S]*?<svg class="whatsapp-icon"/);
+  assert.doesNotMatch(topActions, /avatar|simtech-logo\.png|>S<\/span>/);
+  assert.match(html, /\.topbar h1 \{ display: none; \}/);
+});
+
+test("balance visibility control uses an eye icon and accessible toggle labels", () => {
+  assert.match(html, /id="balance-toggle"[^>]*><svg class="balance-toggle-icon" viewBox="0 0 24 24"/);
+  assert.match(html, /state\.balanceHidden \? "Show balance" : "Hide balance"/);
+});
+
+test("menu icons have a theme-aware background and active state", () => {
+  assert.match(html, /\.nav-icon \{[^}]*background: var\(--accent-visible\); color: white;[^}]*font-weight: 700;/);
+  assert.match(html, /Simtek Hub, Your Number One Online Services Hub/);
+});
+
+test("brand text consistently uses Simtek Hub", () => {
+  assert.match(html, /<title>SIMTEK HUB — Computer &amp; Digital Services<\/title>/);
+  assert.match(html, /aria-label="SIMTEK HUB home"/);
+  assert.match(html, /alt="SIMTEK HUB — Computer &amp; Digital Services"/);
+  assert.match(html, /Simtek Hub, Your Number One Online Services Hub/);
+  assert.doesNotMatch(html, /SIMTECH HUB|Simtech Hub/);
+});
+
+test("dark theme makes all text white and preserves the WhatsApp icon color", () => {
+  assert.match(html, /:root\[data-theme="dark"\] \* \{ color: #fff; \}/);
+  assert.match(html, /:root\[data-theme="dark"\] input::placeholder, :root\[data-theme="dark"\] textarea::placeholder \{ color: #fff; opacity: 1; \}/);
+  assert.match(html, /:root\[data-theme="dark"\] \.whatsapp-icon \{ color: #25D366; \}/);
+});
+
+test("theme toggle renders one mode-specific icon without changing adjacent action layout", () => {
+  const themeToggle = html.match(/<button class="icon-button" id="theme-toggle"[\s\S]*?<\/button>/)?.[0] || "";
+  assert.equal((themeToggle.match(/<svg\b/g) || []).length, 1);
+  assert.match(html, /moon: '<path/);
+  assert.match(html, /sun: '<path/);
+  assert.match(html, /innerHTML = iconMarkup\(state\.theme === "dark" \? "sun" : "moon", "theme-toggle-icon"\)/);
+  assert.match(html, /\.top-actions \{ display: flex; align-items: center; gap: 10px; \}/);
+});
+
+test("light page and card surfaces are pure white while dark theme surfaces remain unchanged", () => {
+  const lightTheme = html.match(/:root\s*\{([^}]*)\}/)?.[1] || "";
+  const darkTheme = html.match(/:root\[data-theme="dark"\]\s*\{([^}]*)\}/)?.[1] || "";
+  assert.match(lightTheme, /--surface: #FFFFFF;/);
+  assert.match(lightTheme, /--canvas: #FFFFFF;/);
+  assert.match(lightTheme, /--soft-purple: #FFFFFF;/);
+  assert.match(lightTheme, /--soft-orange: #FFFFFF;/);
+  assert.match(lightTheme, /--active-item-bg: #f2edf7;/);
+  assert.match(darkTheme, /--surface: #211b29;/);
+  assert.match(darkTheme, /--canvas: #17131d;/);
+  assert.match(darkTheme, /--soft-purple: #30243c;/);
+  assert.match(darkTheme, /--soft-orange: #3a281e;/);
+  assert.match(darkTheme, /--active-item-bg: #30243c;/);
+  assert.match(html, /\.balance-card \{[^}]*background: linear-gradient\(125deg, #5A2A83, #7345a0\);/);
+  assert.doesNotMatch(html, /:root:not\(\[data-theme="dark"\]\) \.balance-card/);
+});
+
+test("desktop and mobile navigation use solid currentColor SVG icons", () => {
+  const sidebar = html.match(/<aside class="sidebar"[^>]*>([\s\S]*?)<\/aside>/)?.[1] || "";
+  const sidebarIcons = sidebar.match(/class="nav-icon sidebar-icon"/g) || [];
+  assert.equal(sidebarIcons.length, 6);
+  assert.equal((sidebar.match(/class="nav-icon sidebar-icon"><svg[^>]*fill="currentColor"/g) || []).length, 6);
+  assert.doesNotMatch(sidebar, /<span class="nav-icon">[⌂▦◷▣☰⚙]<\/span>/);
+  assert.match(html, /\.sidebar \.sidebar-icon svg \{ display: block; width: 20px; height: 20px; fill: currentColor; \}/);
+  assert.match(html, /\.nav-button:hover, \.nav-button\.active \{ background: var\(--active-item-bg\); color: var\(--accent-visible\); \}/);
+  const mobileNav = html.match(/<nav class="mobile-nav"[\s\S]*?<\/nav>/)?.[0] || "";
+  assert.equal((mobileNav.match(/<svg viewBox="0 0 24 24" fill="currentColor"/g) || []).length, 5);
+  assert.doesNotMatch(mobileNav, /<span class="nav-icon">[⌂▦◷▣☰]<\/span>/);
+});
+
+test("header, actions, dialogs, menu, and service tiles use solid SVG icon markup", () => {
+  const themeToggle = html.match(/<button class="icon-button" id="theme-toggle"[\s\S]*?<\/button>/)?.[0] || "";
+  assert.equal((themeToggle.match(/fill="currentColor"/g) || []).length, 1);
+  assert.match(html, /id="sidebar-toggle"[^>]*><svg class="sidebar-toggle-icon"[^>]*fill="currentColor"/);
+  assert.match(html, /id="balance-toggle"[^>]*><svg class="balance-toggle-icon"[^>]*fill="currentColor"/);
+  assert.match(html, /Chat with support <svg class="action-icon"[^>]*fill="currentColor"/);
+  assert.match(html, /class="reference-icon"[^>]*fill="currentColor"/);
+  assert.match(html, /class="menu-link-icon"[^>]*fill="currentColor"/);
+  assert.match(html, /class="lock-icon"[^>]*><svg[^>]*fill="currentColor"/);
+  assert.match(html, /iconMarkup\(service\.icon, "service-icon"\)/);
+  assert.match(html, /iconMarkup\("close", "close-icon"\)/);
+  assert.match(html, /iconMarkup\("check", "confirmation-icon"\)/);
+
+  const catalogue = html.match(/const SERVICES = SimtechCore\.removeDuplicateServices\(\[([\s\S]*?)\n      \]\);/)?.[1] || "";
+  const iconNames = new Set([...html.matchAll(/^\s{8}([A-Za-z]+): '<path/gm)].map((match) => match[1]));
+  const serviceIcons = [...catalogue.matchAll(/icon: "([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(serviceIcons.length > 0);
+  assert.ok(serviceIcons.every((icon) => iconNames.has(icon)), "every service icon should have a filled SVG path");
+});

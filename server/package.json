@@ -1,0 +1,22 @@
+{
+  "name": "simtek-hub-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SIMTEK HUB order and payment backend",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "@clerk/express": "^2.1.110",
+    "@supabase/supabase-js": "^2.120.1",
+    "axios": "^1.7.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

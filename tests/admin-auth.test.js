@@ -61,3 +61,16 @@ test("frontend verifies creator access before mounting admin UI and removes it f
   assert.match(html, /state\.isAdmin = state\.adminAccessChecked && identity\.isAdmin === true/);
   assert.doesNotMatch(html, /ADMIN_PIN|admin-pin-dialog/);
 });
+
+test("reuses the Clerk token and handles authorization refresh without reloading", () => {
+  assert.match(html, /cachedSessionTokenExpiresAt/);
+  assert.match(html, /window\.simtechGetClerkToken/);
+  assert.match(html, /response\.status === 401 && !retriedUnauthorized/);
+  assert.match(html, /function restoreAdminMarkup\(\)[\s\S]*?parent\.insertBefore\(element, nextSibling\)/);
+  assert.doesNotMatch(html, /window\.location\.reload\(\)/);
+});
+
+test("keeps the brand lockup in the sidebar instead of the topbar", () => {
+  assert.match(html, /<aside class="sidebar"[\s\S]*?class="sidebar-brand"[\s\S]*?<\/aside>/);
+  assert.doesNotMatch(html, /class="mobile-brand"/);
+});

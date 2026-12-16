@@ -51,7 +51,8 @@ test("frontend fixed pricing forces quantity one and omits the customer quantity
   assert.match(html, /\$\("#calc-quantity-field"\)\.hidden = !allowQuantity/);
 });
 
-test("dashboard header contains a single Simtek Hub brand lockup", () => {
-  assert.equal((html.match(/class="(?:mobile-brand|brand)"/g) || []).length, 1);
-  assert.match(html, /class="mobile-brand"[^>]*><img src="simtech-logo\.png" alt=""><span class="topbar-brand-copy"><strong>SIMTEK HUB<\/strong>/);
+test("dashboard sidebar contains the single Simtek Hub brand lockup", () => {
+  assert.equal((html.match(/class="sidebar-brand"/g) || []).length, 1);
+  assert.match(html, /<aside class="sidebar"[^>]*>[\s\S]*?class="sidebar-brand"[^>]*><img src="simtech-logo\.png" alt="SIMTEK HUB — Computer &amp; Digital Services">/);
+  assert.doesNotMatch(html, /class="mobile-brand"/);
 });

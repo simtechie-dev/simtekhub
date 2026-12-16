@@ -66,7 +66,8 @@
       position: fixed; inset: 0 auto 0 0; z-index: 4; display: flex; width: 248px; flex-direction: column;
       padding: 28px 18px 20px; border-right: 1px solid var(--line); background: var(--surface); transition: width .22s ease, padding .22s ease;
     }
-    :root[data-theme="dark"] .mobile-brand { background: #fff; }
+    .sidebar-brand { display: block; margin: 0 10px 24px; }
+    .sidebar-brand img { display: block; width: 100%; max-width: 205px; height: auto; }
     .nav-label { margin: 0 12px 11px; color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
     .nav-list { display: grid; gap: 5px; }
     .nav-button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 9px 11px; border: 0; border-radius: var(--control-radius); background: transparent; color: var(--muted); text-align: left; }
@@ -87,14 +88,6 @@
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
     .topbar-title { display: flex; align-items: center; gap: 14px; }
     .sidebar-toggle { flex: 0 0 42px; font-size: 17px; }
-    .mobile-brand { display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 10px; text-decoration: none; }
-    .mobile-brand img { display: block; width: 118px; height: auto; object-fit: contain; }
-    .topbar-brand-copy { display: grid; gap: 2px; }
-    .topbar-brand-copy strong { font-size: 13px; letter-spacing: .04em; }
-    .topbar-brand-copy small { color: var(--muted); font-size: 9px; }
-    :root[data-theme="dark"] .mobile-brand { color: #4B1D7A; }
-    :root[data-theme="dark"] .topbar-brand-copy small { color: #4B5563; }
-    .topbar h1 { display: none; }
     .eyebrow { margin: 0 0 6px; color: var(--muted); font-size: 12px; }
     .topbar h1 { margin: 0; font-size: clamp(20px, 2.4vw, 27px); letter-spacing: -.04em; }
     .top-actions { display: flex; align-items: center; gap: 10px; }
@@ -432,7 +425,7 @@
     @media (min-width: 721px) {
       .app-shell.sidebar-collapsed .sidebar { width: 78px; padding-right: 11px; padding-left: 11px; }
       .app-shell.sidebar-collapsed .main { margin-left: 78px; }
-      .app-shell.sidebar-collapsed .nav-label, .app-shell.sidebar-collapsed .side-support { display: none; }
+      .app-shell.sidebar-collapsed .sidebar-brand, .app-shell.sidebar-collapsed .nav-label, .app-shell.sidebar-collapsed .side-support { display: none; }
       .app-shell.sidebar-collapsed .nav-button { justify-content: center; gap: 0; padding-right: 0; padding-left: 0; font-size: 0; }
       .app-shell.sidebar-collapsed .nav-button small { display: none; }
     }
@@ -451,10 +444,6 @@
       .topbar { flex-wrap: wrap; margin-bottom: 20px; }
       .topbar-title { flex: 1 1 100%; gap: 8px; }
       .sidebar-toggle { display: none; }
-      .mobile-brand { gap: 8px; padding: 4px 0; }
-      .mobile-brand img { width: 106px; }
-      .topbar-brand-copy strong { font-size: 12px; }
-      .topbar-brand-copy small { font-size: 8px; }
       .topbar .eyebrow { display: none; }
       .top-actions { flex: 1 1 100%; justify-content: space-between; gap: 6px; }
       .topbar-wallet { padding: 7px 8px; }
@@ -529,6 +518,7 @@
   </section>
   <div class="app-shell" id="app-shell" hidden>
     <aside class="sidebar" aria-label="Main navigation">
+      <a class="sidebar-brand" href="#" data-view-link="home" aria-label="SIMTEK HUB home"><img src="simtech-logo.png" alt="SIMTEK HUB — Computer &amp; Digital Services"></a>
       <p class="nav-label">Workspace</p>
       <nav class="nav-list" aria-label="Customer navigation">
         <button class="nav-button active" data-view="home"><span class="nav-icon sidebar-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.5 2 11h2v10h6v-6h4v6h6V11h2z M10 21v-6h4v6z"></path></svg></span>Home</button>
@@ -548,8 +538,7 @@
       <header class="topbar">
         <div class="topbar-title">
           <button class="icon-button sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar" aria-expanded="true"><svg class="sidebar-toggle-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m14.7 5.3-1.4-1.4-8 8 8 8 1.4-1.4L8.1 12z"></path></svg></button>
-          <a class="mobile-brand" href="#" data-view-link="home" aria-label="SIMTEK HUB home"><img src="simtech-logo.png" alt=""><span class="topbar-brand-copy"><strong>SIMTEK HUB</strong><small>Computer &amp; Digital Services</small></span></a>
-          <h1 id="page-title" class="visually-hidden">Home</h1>
+          <h1 id="page-title">Home</h1>
         </div>
         <div class="top-actions">
           <div class="topbar-wallet" aria-live="polite"><span class="topbar-wallet-label">Wallet</span><strong id="topbar-wallet-balance">₦0.00</strong></div>
@@ -1366,10 +1355,12 @@
         $("#admin-completed-count").textContent = String(state.orders.filter((order) => order.status === "Completed").length);
         $("#admin-pending-count").textContent = String(state.orders.filter((order) => order.status === "Pending" || order.status === "Received" || order.status === "In Progress").length);
       }
-      async function apiRequest(path, { method = "GET", body, adminToken } = {}) {
+      async function apiRequest(path, { method = "GET", body, adminToken, retriedUnauthorized = false } = {}) {
         const headers = { Accept: "application/json" };
         if (body !== undefined) headers["Content-Type"] = "application/json";
-        const sessionToken = await window.Clerk?.session?.getToken();
+        const sessionToken = window.simtechGetClerkToken
+          ? await window.simtechGetClerkToken(retriedUnauthorized)
+          : await window.Clerk?.session?.getToken();
         if (!sessionToken) throw new Error("Your sign-in session is not ready. Please sign in again.");
         headers.Authorization = `Bearer ${sessionToken}`;
         if (adminToken) headers["X-Admin-API-Token"] = adminToken;
@@ -1379,6 +1370,10 @@
             headers,
             ...(body === undefined ? {} : { body: JSON.stringify(body) })
           });
+          if (response.status === 401 && !retriedUnauthorized) {
+            window.simtechClearClerkToken?.();
+            return apiRequest(path, { method, body, adminToken, retriedUnauthorized: true });
+          }
           if (response.redirected) throw new Error("The SIMTEK HUB API redirected this request. Please sign in again.");
           if (!response.headers.get("content-type")?.includes("application/json")) {
             throw new Error(`SIMTEK HUB service returned a non-JSON response (HTTP ${response.status}).`);
@@ -1503,10 +1498,27 @@
           savedState.legacyOrders = state.orders;
         }
       }
+      let detachedAdminElements = null;
       function removeAdminMarkup() {
-        document.querySelectorAll('[data-view="admin"]').forEach((element) => element.remove());
-        $("#view-admin")?.remove();
+        const elements = [...document.querySelectorAll('[data-view="admin"]'), $("#view-admin")].filter(Boolean);
+        if (!detachedAdminElements && elements.length) {
+          detachedAdminElements = elements.map((element) => ({
+            element,
+            parent: element.parentNode,
+            nextSibling: element.nextSibling
+          }));
+        }
+        elements.forEach((element) => element.remove());
         window.__simtechAdminMarkupRemoved = true;
+      }
+      function restoreAdminMarkup() {
+        if (!detachedAdminElements) return;
+        detachedAdminElements.forEach(({ element, parent, nextSibling }) => {
+          if (element.isConnected) return;
+          if (nextSibling?.parentNode === parent) parent.insertBefore(element, nextSibling);
+          else parent.appendChild(element);
+        });
+        window.__simtechAdminMarkupRemoved = false;
       }
       document.addEventListener("simtech:clerk-auth", (event) => {
         const identity = event.detail || {};
@@ -1523,9 +1535,8 @@
         state.isAdmin = state.adminAccessChecked && identity.isAdmin === true;
         if (signedIn && !state.isAdmin) {
           removeAdminMarkup();
-        } else if (state.isAdmin && window.__simtechAdminMarkupRemoved) {
-          window.location.reload();
-          return;
+        } else if (state.isAdmin) {
+          restoreAdminMarkup();
         }
         state.clerkUserId = nextUserId;
         persistWalletEmail(nextEmail);
@@ -2764,6 +2775,56 @@
       let lastSignedInState = null;
       let lastUserId = "";
       let authGeneration = 0;
+      let cachedSessionToken = "";
+      let cachedSessionTokenExpiresAt = 0;
+      let sessionTokenPromise = null;
+      let sessionTokenGeneration = 0;
+
+      function clearSessionTokenCache() {
+        sessionTokenGeneration += 1;
+        cachedSessionToken = "";
+        cachedSessionTokenExpiresAt = 0;
+        sessionTokenPromise = null;
+      }
+
+      function getSessionTokenExpiry(token) {
+        const payload = token.split(".")[1];
+        if (payload) {
+          try {
+            let base64 = payload.replace(/-/g, "+").replace(/_/g, "/");
+            while (base64.length % 4) base64 += "=";
+            const expiresAt = Number(JSON.parse(window.atob(base64)).exp) * 1000;
+            if (Number.isFinite(expiresAt) && expiresAt > Date.now()) return expiresAt;
+          } catch {
+            // Use a short cache for tokens that are not readable JWTs.
+          }
+        }
+        return Date.now() + 30000;
+      }
+
+      async function getClerkSessionToken(forceRefresh = false) {
+        if (!forceRefresh && cachedSessionToken && Date.now() + 5000 < cachedSessionTokenExpiresAt) return cachedSessionToken;
+        if (!sessionTokenPromise) {
+          const requestGeneration = sessionTokenGeneration;
+          sessionTokenPromise = (async () => {
+            const token = await window.Clerk?.session?.getToken(forceRefresh ? { skipCache: true } : undefined);
+            if (!token) throw new Error("Clerk did not provide an authenticated session token.");
+            if (requestGeneration !== sessionTokenGeneration) return getClerkSessionToken();
+            cachedSessionToken = token;
+            cachedSessionTokenExpiresAt = getSessionTokenExpiry(token);
+            return token;
+          })();
+        }
+        const pending = sessionTokenPromise;
+        try {
+          return await pending;
+        } finally {
+          if (sessionTokenPromise === pending) sessionTokenPromise = null;
+        }
+      }
+
+      window.simtechGetClerkToken = getClerkSessionToken;
+      window.simtechClearClerkToken = clearSessionTokenCache;
 
       function dispatchIdentity(isSignedIn, profile = null, profileError = "") {
         const user = window.Clerk?.user;
@@ -2798,7 +2859,7 @@
       }
 
       async function loadCreatorProfile(userId) {
-        const token = await window.Clerk.session?.getToken();
+        const token = await getClerkSessionToken();
         if (!token) throw new Error("Clerk did not provide an authenticated session token.");
         const controller = new AbortController();
         const timeout = window.setTimeout(() => controller.abort(), 10000);
@@ -2851,6 +2912,7 @@
         const userId = clerkState.user?.id || "";
         const signedIn = Boolean(userId);
         if (signedIn === lastSignedInState && userId === lastUserId) return;
+        clearSessionTokenCache();
         lastSignedInState = signedIn;
         lastUserId = userId;
         try {
